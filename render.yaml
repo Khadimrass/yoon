@@ -1,0 +1,23 @@
+# Render lit ce fichier : New > Blueprint, puis choisir ce dépôt. Site statique : gratuit, et jamais endormi
+services:
+  - type: web
+    runtime: static
+    name: yoon
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      # Les adresses comme /cacao/ci n'ont pas de fichier : c'est le site qui les lit
+      - type: rewrite
+        source: /*
+        destination: /index.html
