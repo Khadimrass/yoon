@@ -5,7 +5,8 @@ on:
     - cron: "23 4 5 * *" # le 5 de chaque mois : la FAO publie une fois par an, en décembre, et corrige parfois ensuite
   workflow_dispatch:
   push:
-    paths: [outils/telecharger.py, .github/workflows/donnees.yml]
+    branches: [main]
+    paths: [outils/telecharger.py]
 
 permissions:
   contents: write
@@ -21,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e .
+      - run: pip install -e ".[dev]"
       - run: python outils/telecharger.py
       - name: Publier les fichiers extraits
         env:
@@ -29,3 +30,11 @@ jobs:
         run: |
           gh release view donnees || gh release create donnees --title "Données de la FAO" --notes "Extraits de FAOSTAT (échanges détaillés, production), licence CC BY 4.0. Mis à jour par la tâche Données."
           gh release upload donnees brut/echanges.parquet brut/production.parquet --clobber
+      - run: python -m yoon.preparer
+      - run: pytest -q
+      - name: Garder les nouvelles données du site
+        run: |
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git add frontend/public/donnees
+          git diff --cached --quiet || (git commit -m "Données de la FAO" && git pull --rebase && git push)
