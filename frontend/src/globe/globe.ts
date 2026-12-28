@@ -1,0 +1,276 @@
+import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
+import {
+  AmbientLight,
+  BufferGeometry,
+  CircleGeometry,
+  Color,
+  DirectionalLight,
+  DynamicDrawUsage,
+  Float32BufferAttribute,
+  Group,
+  HemisphereLight,
+  InstancedMesh,
+  LineBasicMaterial,
+  LineSegments,
+  Matrix4,
+  Mesh,
+  MeshStandardMaterial,
+  PCFShadowMap,
+  PerspectiveCamera,
+  Quaternion,
+  Raycaster,
+  Scene,
+  SphereGeometry,
+  Vector2,
+  Vector3,
+  WebGLRenderer,
+} from "three";
+import ConicPolygonGeometry from "three-conic-polygon-geometry";
+import { feature, mesh } from "topojson-client";
+import type { GeometryCollection, Topology } from "topojson-specification";
+import carte from "world-atlas/countries-110m.json";
+import { FORMES, type Forme } from "./formes";
+import { type LonLat, Trajet, versLonLat, versSphere } from "./sphere";
+
+export interface Couleurs {
+  mer: string;
+  terre: string;
+  frontiere: string;
+}
+export interface Flux {
+  cle: string;
+  de: LonLat;
+  vers: LonLat;
+  grains: number;
+}
+/** Un aliment et ses trajets : une assiette en fait circuler plusieurs à la fois. */
+export interface Couche {
+  forme: Forme;
+  taille: number;
+  flux: Flux[];
+}
+interface Grain {
+  t: Trajet;
+  phase: number;
+  ecart: number;
+  roulis: number;
+  taille: number;
+}
+
+const RELIEF = 1.014;
+const VITESSE = 0.03; // radians par seconde : la même pour tous, un long trajet dure plus longtemps
+const topologie = carte as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
+const PAYS = (feature(topologie, topologie.objects.countries) as FeatureCollection<Polygon | MultiPolygon>).features;
+/** Les pays assez grands pour être dessinés sur cette carte. Les autres ont un point. */
+export const DESSINES = new Set(PAYS.map((p) => String(p.id)));
+
+/** Un nombre fixe, tiré d'un texte : le même trajet donne toujours la même rivière. */
+function graine(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return (h >>> 0) / 4294967296;
+}
+const frac = (x: number) => x - Math.floor(x);
+const Z = new Vector3(0, 0, 1);
+const Y = new Vector3(0, 1, 0);
+const X = new Vector3(1, 0, 0);
+
+export class Globe {
+  readonly camera = new PerspectiveCamera(24, 1, 0.1, 20);
+  readonly rendu: WebGLRenderer;
+  private scene = new Scene();
+  private monde = new Group();
+  private terres: Mesh<BufferGeometry, MeshStandardMaterial>[] = [];
+  private matieres: Record<"mer" | "terre", MeshStandardMaterial>;
+  private peintures = new Map<string, MeshStandardMaterial>();
+  private traits = new LineBasicMaterial();
+  private points = new Group();
+  private couches: { mesh: InstancedMesh; grains: Grain[] }[] = [];
+  private vises = { mer: new Color(), terre: new Color(), frontiere: new Color() };
+  private direction = new Quaternion();
+  /** Longitude et latitude au centre de l'écran. */
+  private vue: LonLat = [0, 0];
+  private colore = false;
+
+  constructor(canvas: HTMLCanvasElement, ombres = 2048) {
+    this.rendu = new WebGLRenderer({ canvas, antialias: true, alpha: true });
+    this.rendu.shadowMap.enabled = ombres > 0;
+    this.rendu.shadowMap.type = PCFShadowMap;
+    this.camera.position.set(0, 0, 6);
+    const matiere = () => new MeshStandardMaterial({ roughness: 0.85 });
+    this.matieres = { mer: matiere(), terre: matiere() };
+
+    const mer = new Mesh(new SphereGeometry(1, 96, 64), this.matieres.mer);
+    mer.receiveShadow = true;
+    this.monde.add(mer);
+    for (const p of PAYS) {
+      for (const morceau of p.geometry.type === "Polygon" ? [p.geometry.coordinates] : p.geometry.coordinates) {
+        const terre = new Mesh(new ConicPolygonGeometry(morceau as never, 0.995, RELIEF, false, true, true, 5) as BufferGeometry, this.matieres.terre);
+        terre.castShadow = terre.receiveShadow = true;
+        terre.userData.pays = String(p.id);
+        this.monde.add(terre);
+        this.terres.push(terre);
+      }
+    }
+    this.monde.add(new LineSegments(this.frontieres(), this.traits), this.points);
+
+    const soleil = new DirectionalLight("#ffffff", 1.55);
+    soleil.position.set(-2.4, 2.8, 4);
+    soleil.castShadow = ombres > 0;
+    soleil.shadow.mapSize.set(ombres, ombres);
+    Object.assign(soleil.shadow.camera, { left: -1.4, right: 1.4, top: 1.4, bottom: -1.4, near: 1, far: 9 });
+    soleil.shadow.normalBias = 0.012;
+    soleil.shadow.radius = 3;
+    this.scene.add(this.monde, soleil, new HemisphereLight("#ffffff", "#ffffff", 1), new AmbientLight("#ffffff", 0.85));
+  }
+
+  private frontieres(): BufferGeometry {
+    const lignes = mesh(topologie, topologie.objects.countries, (a, b) => a !== b).coordinates as LonLat[][];
+    const pts: number[] = [];
+    const v = new Vector3();
+    for (const l of lignes) for (let i = 1; i < l.length; i++) for (const q of [l[i - 1], l[i]]) pts.push(...versSphere(q, RELIEF + 0.001, v).toArray());
+    return new BufferGeometry().setAttribute("position", new Float32BufferAttribute(pts, 3));
+  }
+
+  colorer(c: Couleurs) {
+    for (const k of ["mer", "terre", "frontiere"] as const) this.vises[k].set(c[k]);
+    if (!this.colore) this.approcher(1);
+    this.colore = true;
+  }
+
+  /** Colore des pays ; les autres reprennent la couleur de la terre. Les tout petits reçoivent un point. */
+  peindre(couleurs: Map<string, string>, lieux: Map<string, LonLat>) {
+    for (const t of this.terres) {
+      const c = couleurs.get(t.userData.pays as string);
+      t.material = c ? this.peinture(c) : this.matieres.terre;
+    }
+    for (const p of [...this.points.children] as Mesh[]) {
+      this.points.remove(p);
+      p.geometry.dispose();
+    }
+    for (const [id, c] of couleurs) {
+      const lieu = lieux.get(id);
+      if (DESSINES.has(id) || !lieu) continue;
+      const point = new Mesh(new CircleGeometry(0.014, 20), this.peinture(c));
+      versSphere(lieu, RELIEF + 0.002, point.position);
+      point.quaternion.setFromUnitVectors(Z, point.position.clone().normalize());
+      point.userData.pays = id;
+      this.points.add(point);
+    }
+  }
+  private peinture(c: string): MeshStandardMaterial {
+    let m = this.peintures.get(c);
+    if (!m) this.peintures.set(c, (m = new MeshStandardMaterial({ color: c, roughness: 0.85 })));
+    return m;
+  }
+
+  circuler(couches: Couche[]) {
+    for (const { mesh } of this.couches) {
+      this.monde.remove(mesh);
+      mesh.geometry.dispose();
+      (mesh.material as MeshStandardMaterial).dispose();
+      mesh.dispose();
+    }
+    const max = Math.max(...couches.flatMap((c) => c.flux.map((f) => f.grains)), 1);
+    const teinte = new Color();
+    this.couches = couches.map(({ forme, taille, flux }) => {
+      const grains = flux.flatMap((f) => {
+        const t = new Trajet(f.de, f.vers);
+        const large = 0.012 + 0.05 * Math.sqrt(f.grains / max);
+        const g = graine(f.cle);
+        // Le nombre d'or répartit les grains sans les aligner, et chacun garde sa place quand leur nombre change
+        return Array.from({ length: f.grains }, (_, i): Grain => {
+          const h = (k: number) => frac(Math.sin((i + 1) * 12.9898 + k * 78.233 + g * 43.7) * 43758.5453);
+          return { t, phase: frac(g + i * 0.618034), ecart: (h(1) + h(2) - 1) * large, roulis: h(3) * Math.PI * 2, taille: taille * (0.85 + 0.3 * h(4)) };
+        });
+      });
+      const mesh = new InstancedMesh(FORMES[forme](), new MeshStandardMaterial({ roughness: 0.55, vertexColors: true }), Math.max(grains.length, 1));
+      mesh.instanceMatrix.setUsage(DynamicDrawUsage);
+      mesh.castShadow = true;
+      mesh.frustumCulled = false;
+      mesh.count = grains.length;
+      // Aucun grain n'a tout à fait la même teinte
+      grains.forEach((g, i) => mesh.setColorAt(i, teinte.setScalar(0.85 + 0.25 * frac(g.roulis * 7))));
+      this.monde.add(mesh);
+      return { mesh, grains };
+    });
+  }
+
+  regarder(p: LonLat, tout_de_suite = false) {
+    this.vue = [p[0], Math.max(-62, Math.min(62, p[1]))];
+    this.orienter();
+    if (tout_de_suite) this.monde.quaternion.copy(this.direction);
+  }
+  /** Fait tourner le globe à la main, en pixels. */
+  tirer(dx: number, dy: number) {
+    const k = 78 / this.rendu.domElement.clientHeight;
+    this.regarder([this.vue[0] - dx * k, this.vue[1] + dy * k]);
+  }
+  private orienter() {
+    const [lon, lat] = this.vue;
+    this.direction.setFromAxisAngle(X, (lat * Math.PI) / 180).multiply(new Quaternion().setFromAxisAngle(Y, (-lon * Math.PI) / 180));
+  }
+
+  /** Rapproche les couleurs et la direction de ce qui est demandé. 1 : tout de suite. */
+  approcher(part: number) {
+    this.matieres.mer.color.lerp(this.vises.mer, part);
+    this.matieres.terre.color.lerp(this.vises.terre, part);
+    this.traits.color.lerp(this.vises.frontiere, part);
+    this.monde.quaternion.slerp(this.direction, part);
+  }
+
+  private p = new Vector3();
+  private q = new Vector3();
+  private haut = new Vector3();
+  private e = new Vector3();
+  private m = new Matrix4();
+  private r = new Quaternion();
+  private s = new Quaternion();
+  /** Place les grains à l'instant s, en secondes, puis dessine. */
+  dessiner(s: number) {
+    const { p, q, haut, e, m, r } = this;
+    for (const { mesh, grains } of this.couches) {
+      for (let i = 0; i < grains.length; i++) {
+        const g = grains[i];
+        const u = frac(g.phase + (s * VITESSE) / g.t.angle);
+        g.t.point(u, g.ecart, p);
+        g.t.point(u + (u < 0.98 ? 0.01 : -0.01), g.ecart, q);
+        if (u >= 0.98) q.sub(p).negate().add(p);
+        haut.copy(p).normalize();
+        r.setFromRotationMatrix(m.lookAt(q, p, haut));
+        r.multiply(this.s.setFromAxisAngle(Z, 0.5 * Math.sin(g.roulis + s))).multiply(this.s.setFromAxisAngle(Y, 0.7 * Math.sin(g.roulis * 3)));
+        mesh.setMatrixAt(i, m.compose(p, r, e.setScalar(g.taille * Math.min(1, u / 0.03, (1 - u) / 0.03))));
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+    this.rendu.render(this.scene, this.camera);
+  }
+
+  taille(cote: number, densite: number) {
+    this.rendu.setPixelRatio(densite);
+    this.rendu.setSize(cote, cote, false);
+  }
+
+  private rayon = new Raycaster();
+  /** Le pays sous ce point de l'écran (de -1 à 1). En mer, le petit pays le plus proche. */
+  sous(x: number, y: number, petits: Map<string, LonLat>): string | null {
+    this.rayon.setFromCamera(new Vector2(x, y), this.camera);
+    const [touche] = this.rayon.intersectObjects(this.monde.children.filter((o) => o instanceof Mesh && !(o instanceof InstancedMesh)), false);
+    if (!touche) return null;
+    if (touche.object.userData.pays) return touche.object.userData.pays as string;
+    const [lon, lat] = versLonLat(this.monde.worldToLocal(touche.point.clone()));
+    let proche: string | null = null;
+    let d = 2.2;
+    for (const [id, [a, b]] of petits) {
+      const ici = Math.hypot((((a - lon + 540) % 360) - 180) * Math.cos((lat * Math.PI) / 180), b - lat);
+      if (ici < d) [proche, d] = [id, ici];
+    }
+    return proche;
+  }
+
+  fermer() {
+    this.circuler([]);
+    this.scene.traverse((o) => o instanceof Mesh && o.geometry.dispose());
+    this.rendu.dispose();
+  }
+}
