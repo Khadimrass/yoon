@@ -67,7 +67,9 @@ def extraire(nom: str) -> None:
         csv = Path(z.extract(interne, BRUT))
     archive.unlink()
     base = duckdb.connect()
-    base.execute(f"CREATE VIEW lignes AS SELECT * FROM read_csv('{csv}', header=true, all_varchar=true, encoding='utf-8', ignore_errors=true)")
+    base.execute(
+        f"CREATE VIEW lignes AS SELECT * FROM read_csv('{csv}', header=true, all_varchar=true, encoding='utf-8', ignore_errors=true)"
+    )
     base.execute(f"COPY ({REQUETES[nom]}) TO '{BRUT / nom}.parquet' (FORMAT parquet, COMPRESSION zstd)")
     print(nom, base.execute(f"SELECT count(*), min(annee), max(annee) FROM '{BRUT / nom}.parquet'").fetchone(), flush=True)
     csv.unlink()
