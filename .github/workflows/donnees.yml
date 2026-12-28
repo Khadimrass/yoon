@@ -1,0 +1,31 @@
+name: Données
+
+on:
+  schedule:
+    - cron: "23 4 5 * *" # le 5 de chaque mois : la FAO publie une fois par an, en décembre, et corrige parfois ensuite
+  workflow_dispatch:
+  push:
+    paths: [outils/telecharger.py, .github/workflows/donnees.yml]
+
+permissions:
+  contents: write
+
+concurrency: donnees
+
+jobs:
+  donnees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python outils/telecharger.py
+      - name: Publier les fichiers extraits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view donnees || gh release create donnees --title "Données de la FAO" --notes "Extraits de FAOSTAT (échanges détaillés, production), licence CC BY 4.0. Mis à jour par la tâche Données."
+          gh release upload donnees brut/echanges.parquet brut/production.parquet --clobber
