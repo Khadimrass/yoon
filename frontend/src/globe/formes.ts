@@ -1,4 +1,6 @@
 import { type BufferGeometry, BoxGeometry, Color, Float32BufferAttribute, SphereGeometry, Vector3 } from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { type Humeur, visage } from "./visage";
 
 type Deforme = (p: Vector3) => void;
 type Teinte = (p: Vector3, n: Vector3) => string | [string, string, number];
@@ -30,7 +32,8 @@ function modeler(deforme: Deforme, teinte: Teinte, l = 20, h = 14, base?: Buffer
   return g;
 }
 
-export const FORMES = {
+/** Les formes nues. z est le haut de l'aliment, y son devant : c'est là qu'ira le visage. */
+const NUES = {
   cacao: () => modeler((p) => { p.x *= 0.62 + 0.14 * p.z; p.y *= 0.42; }, (p) => ["#6B2B1C", "#8E4630", bosses(p, 9) + 0.4]),
   cafe: () =>
     modeler((p) => {
@@ -63,7 +66,7 @@ export const FORMES = {
   poivre: () => modeler((p) => { p.multiplyScalar(0.9 + 0.12 * bosses(p, 13)); }, (p) => ["#2B2320", "#5A4A40", bosses(p, 13) + 0.35], 26, 20),
   vanille: () => modeler((p) => { p.x *= 0.09; p.y *= 0.07; p.x += 0.07 * Math.sin(p.z * 5); p.z *= 1.25; }, (p) => ["#3A2014", "#5C3420", bosses(p, 20) + 0.4], 8, 24),
   carotte: () => modeler((p) => { const l = 0.34 * (0.62 - 0.9 * p.z) * (1 + 0.04 * Math.sin(p.z * 40)); p.x *= Math.max(0.1, l * 1.35 + 0.05); p.y *= Math.max(0.1, l * 1.35 + 0.05); if (p.z < -0.42) p.z -= 0.12 * cloche(Math.hypot(p.x, p.y), 0.07); }, (p) => (p.z < -0.45 ? "#3F8F3A" : ["#F57C1F", "#D85F10", 0.5 + 0.5 * Math.sin(p.z * 40)]), 16, 30),
-  chou: () => modeler((p) => { p.multiplyScalar(0.94 + 0.05 * Math.sin(Math.atan2(p.y, p.x) * 7 + p.z * 9)); }, (p) => ["#8CC466", "#DCEFB4", Math.sin(Math.atan2(p.y, p.x) * 7 + p.z * 9) ** 8], 40, 26),
+  chou: () => modeler((p) => { p.multiplyScalar(0.94 + 0.05 * Math.sin(Math.atan2(p.y, p.x) * 7 + p.z * 9)); }, (p) => ["#B5DC8C", "#E4F3C8", Math.sin(Math.atan2(p.y, p.x) * 5 + p.z * 4) ** 6], 40, 26),
   aubergine: () => modeler((p) => { const l = 0.6 + 0.34 * Math.sin((0.5 - p.z) * 2.4 - 0.4); p.x *= l; p.y *= l; p.y += 0.16 * p.z * p.z; }, (p) => (p.z > 0.4 ? "#4F8A3C" : ["#4B1E5E", "#2E103D", bosses(p, 5) + 0.3]), 22, 24),
   piment: () => modeler((p) => { const l = 0.3 * (0.75 + 0.9 * p.z); p.x *= Math.max(l, 0.04); p.y *= Math.max(l, 0.04); p.y += 0.5 * p.z * p.z; }, (p) => (p.z > 0.44 ? "#3E8E3A" : "#DB2B1E"), 14, 26),
   citron: () => modeler((p) => { const l = 0.72 * (1 - 0.12 * cloche(Math.abs(p.z) - 0.46, 0.06)); p.x *= l; p.y *= l; p.z += Math.sign(p.z) * 0.1 * Math.max(0, Math.abs(p.z) - 0.42) * 10 * 0.8; }, () => "#FFE033", 22, 26),
@@ -79,4 +82,59 @@ export const FORMES = {
   beurre: () => modeler(() => {}, (p) => (p.z > 0.33 ? "#FFF6D2" : "#FFE48A"), 0, 0, new BoxGeometry(0.5, 0.4, 0.98, 1, 1, 6)),
 } as const;
 
-export type Forme = keyof typeof FORMES;
+export type Forme = keyof typeof NUES;
+
+/** Où poser le visage : sa hauteur, sa taille, et `clair` quand l'aliment est trop foncé pour des yeux noirs. */
+const POSES: Partial<Record<Forme, { z?: number; taille?: number; clair?: boolean; tour?: [number, number, number]; gros?: [number, number, number] }>> = {
+  cacao: { clair: true },
+  cafe: { clair: true, taille: 1.1 },
+  riz: { taille: 0.5, z: 0.06, gros: [1.55, 1.55, 1] },
+  ble: { taille: 0.75, gros: [1.25, 1.2, 1] },
+  mais: { taille: 1, z: 0.12 },
+  the: { taille: 0.72, gros: [1.25, 1, 1] },
+  banane: { taille: 0.55, tour: [0, 0, Math.PI / 2], gros: [1.25, 1.25, 1] },
+  sucre: { taille: 0.95 },
+  huile: { z: -0.12, taille: 0.95 },
+  arachide: { z: -0.24, taille: 0.8 },
+  oignon: { z: -0.14, taille: 1.15 },
+  tomate: { z: -0.1, taille: 1.15, tour: [-0.55, 0, 0] },
+  soja: { taille: 1.15, z: -0.04, tour: [0, 0, 1.25] },
+  patate: { taille: 0.95 },
+  orange: { z: -0.06, taille: 1.2, tour: [-0.6, 0, 0] },
+  mangue: { z: -0.06 },
+  poivre: { clair: true, taille: 1.2 },
+  vanille: { clair: true, z: 0.05, taille: 0.42, gros: [2.6, 2.6, 0.92] },
+  carotte: { z: 0.17, taille: 0.8, tour: [0, Math.PI, 0], gros: [1.2, 1.2, 1] },
+  chou: { z: -0.06, taille: 1.2 },
+  aubergine: { clair: true, z: -0.2, taille: 0.95 },
+  piment: { z: 0.2, taille: 0.62, tour: [0, 0, Math.PI / 2], gros: [1.35, 1.35, 1] },
+  citron: { taille: 1 },
+  poischiche: { z: -0.08, taille: 1.1 },
+  lentille: { taille: 1.15 },
+  olive: { z: -0.06, taille: 0.95 },
+  goutte: { z: -0.2, taille: 1 },
+  poulet: { z: -0.26, taille: 1 },
+  boeuf: { taille: 1.05 },
+  agneau: { z: -0.18, taille: 0.95 },
+  oeuf: { z: -0.08, taille: 1.1 },
+  fromage: { z: -0.22, taille: 1.05 },
+  beurre: { taille: 0.8 },
+};
+
+const faites = new Map<string, BufferGeometry>();
+/** L'aliment avec son visage, en une seule géométrie : mille grains restent un seul appel de dessin. */
+export function former(forme: Forme, humeur: Humeur = "joie"): BufferGeometry {
+  const cle = `${forme}/${humeur}`;
+  let g = faites.get(cle);
+  if (!g) {
+    const { tour, gros, z = 0, taille = 1, clair = false } = POSES[forme] ?? {};
+    const nue = NUES[forme]() as BufferGeometry;
+    if (tour) nue.rotateX(tour[0]).rotateY(tour[1]).rotateZ(tour[2]);
+    if (gros) nue.scale(...gros);
+    nue.computeBoundingBox();
+    nue.translate(0, 0, -(nue.boundingBox!.min.z + nue.boundingBox!.max.z) / 2);
+    faites.set(cle, (g = mergeGeometries([nue.index ? nue.toNonIndexed() : nue, ...visage(nue, { z, taille, clair, humeur })])));
+  }
+  return g;
+}
+export const TOUTES = Object.keys(NUES) as Forme[];
