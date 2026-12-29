@@ -230,10 +230,12 @@ export class Globe {
     return m;
   }
 
+  /** Une seule matière pour tous les grains : la jeter à chaque année obligerait à recompiler les shaders, et figerait l'écran. */
+  private matiereGrain = new MeshStandardMaterial({ roughness: 0.42, vertexColors: true });
+
   circuler(couches: Couche[]) {
     for (const { mesh } of this.couches) {
       this.monde.remove(mesh);
-      (mesh.material as MeshStandardMaterial).dispose();
       mesh.dispose();
     }
     const max = Math.max(...couches.flatMap((c) => c.flux.map((f) => f.grains)), 1);
@@ -249,7 +251,7 @@ export class Globe {
           return { t, phase: frac(g + i * 0.618034), ecart: (h(1) + h(2) - 1) * large, roulis: h(3) * Math.PI * 2, taille: taille * (0.85 + 0.3 * h(4)) };
         });
       });
-      const mesh = new InstancedMesh(former(forme), new MeshStandardMaterial({ roughness: 0.42, vertexColors: true }), Math.max(grains.length, 1));
+      const mesh = new InstancedMesh(former(forme), this.matiereGrain, Math.max(grains.length, 1));
       mesh.instanceMatrix.setUsage(DynamicDrawUsage);
       mesh.castShadow = true;
       mesh.frustumCulled = false;
