@@ -40,8 +40,8 @@ export function Assiette({ monde }: { monde: Monde }) {
   );
 
   const l = langue();
-  const scene = useMemo((): Scene | null => {
-    if (!lignes) return null;
+  const scene = useMemo((): Scene | undefined => {
+    if (!lignes) return undefined;
     const peints = new Map<string, string>();
     const couches = lignes.map((x): Couche => {
       const { forme, taille } = ingredient(x.id);

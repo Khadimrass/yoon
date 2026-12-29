@@ -68,8 +68,8 @@ export function Suivre({ monde }: { monde: Monde }) {
   const iso = pays === null ? "monde" : liste[pays].iso.toLowerCase();
   const l = langue();
 
-  const scene = useMemo((): Scene | null => {
-    if (!pret || !vue) return null;
+  const scene = useMemo((): Scene | undefined => {
+    if (!pret || !vue) return undefined;
     const { theme } = aliment(id);
     const { sens, parts, u } = vue;
     const trajets: Trajet[] = [];
@@ -119,7 +119,7 @@ export function Suivre({ monde }: { monde: Monde }) {
     // `l` : les textes du globe suivent la langue
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [pret, vue, id, pays, rang, iso, liste, aller, lien, l]);
-  useScene(scene ?? null);
+  useScene(scene);
 
   const [dernier, garder] = useState<{ id: IdAliment; pays: number | null; rang: number; vue: NonNullable<typeof vue>; flux: NonNullable<typeof pret> }>();
   if (pret && vue && (dernier?.vue !== vue || dernier.id !== id)) garder({ id, pays, rang, vue, flux: pret });

@@ -33,8 +33,10 @@ export const SCENE_VIDE: Scene = {
 };
 export const ContexteScene = createContext<(s: Scene | null) => void>(() => {});
 
-/** null : cette page n'a pas de globe. */
-export function useScene(scene: Scene | null) {
+/** null : cette page n'a pas de globe. undefined : ses chiffres arrivent, on garde le globe tel quel en attendant. */
+export function useScene(scene: Scene | null | undefined) {
   const poser = useContext(ContexteScene);
-  useEffect(() => poser(scene), [poser, scene]);
+  useEffect(() => {
+    if (scene !== undefined) poser(scene);
+  }, [poser, scene]);
 }

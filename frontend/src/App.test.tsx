@@ -33,9 +33,12 @@ it("change tout quand on choisit un autre aliment, la couleur comprise", async (
   await titre();
   const fond = () => container.querySelector<HTMLElement>(".page")!.style.getPropertyValue("--fond");
   const avant = fond();
+  const canvas = container.querySelector("canvas");
   await userEvent.click(screen.getByRole("button", { name: "Banane" }));
   await waitFor(async () => expect(await titre()).toMatch(/^Les bananes d’Équateur partent d’abord/));
   expect(fond()).not.toBe(avant);
+  // Le même globe d'un aliment à l'autre : le reconstruire figerait l'écran
+  expect(container.querySelector("canvas")).toBe(canvas);
 });
 
 it("montre les achats d'un pays qui ne vend pas, et passe au client d'un clic", async () => {

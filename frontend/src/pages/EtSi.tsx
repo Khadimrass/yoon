@@ -39,8 +39,8 @@ export function EtSi({ monde }: { monde: Monde }) {
   }, [pret, pays, rang]);
 
   const l = langue();
-  const scene = useMemo((): Scene | null => {
-    if (!pret || !calcul) return null;
+  const scene = useMemo((): Scene | undefined => {
+    if (!pret || !calcul) return undefined;
     const clients = new Map(calcul.chocs.map((c) => [c.pays, c]));
     // Ce qui continue d'arriver chez ses clients, et ce qui s'arrête
     const gardes = pret.couples.filter((c) => clients.has(c[1]) && (garde ? c[0] !== pays : c[0] === pays) && c[rang + 2] > 0);
