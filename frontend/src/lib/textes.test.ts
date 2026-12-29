@@ -1,5 +1,6 @@
 import monde from "../../public/donnees/monde.json";
 import { ALIMENTS, IDS, mots, toutSon } from "./aliments";
+import { melanger } from "./couleurs";
 import { court, pourcent, tonnes } from "./format";
 import { changerLangue, deviner } from "./langue";
 import { a, de, le, nomPays } from "./pays";
@@ -64,6 +65,8 @@ function contraste(x: string, y: string): number {
   return (a1 + 0.05) / (b1 + 0.05);
 }
 it.each(IDS)("le texte se lit sur le fond : %s", (id) => {
-  const { fond, encre } = ALIMENTS[id].theme;
+  const { fond, encre, vif } = ALIMENTS[id].theme;
   expect(contraste(fond, encre)).toBeGreaterThanOrEqual(4.5);
+  // Les mots qui se touchent sont grands : 3 suffit
+  expect(contraste(fond, melanger(encre, vif, 0.62))).toBeGreaterThanOrEqual(3);
 });

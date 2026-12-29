@@ -33,9 +33,9 @@ it("mesure ce que chaque client perdrait, les plus dépendants d'abord", () => {
 
 it("donne au grain une valeur ronde, et assez grande pour ne pas noyer le globe", () => {
   expect([rond(5.1), rond(4990), rond(0.9), rond(13)]).toEqual([6, 5000, 1, 15]);
-  expect(unite(309_448, 1_339_000)).toBe(5000);
-  expect(grains(309_448, 5000)).toBe(62);
-  for (const total of [70, 4_000, 9e6, 2e8]) expect(total / unite(total / 10, total)).toBeLessThanOrEqual(665);
+  expect(unite(309_448, 1_339_000)).toBe(8000);
+  expect(grains(309_448, 8000)).toBe(39);
+  for (const total of [70, 4_000, 9e6, 2e8]) expect(total / unite(total / 10, total)).toBeLessThanOrEqual(346);
 });
 
 describe("l'assiette", () => {

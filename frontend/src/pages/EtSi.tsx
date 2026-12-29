@@ -44,7 +44,7 @@ export function EtSi({ monde }: { monde: Monde }) {
     const clients = new Map(calcul.chocs.map((c) => [c.pays, c]));
     // Ce qui continue d'arriver chez ses clients, et ce qui s'arrête
     const gardes = pret.couples.filter((c) => clients.has(c[1]) && (garde ? c[0] !== pays : c[0] === pays) && c[rang + 2] > 0);
-    const u = unite(calcul.chocs.reduce((m, c) => Math.max(m, c.perdu), 0), calcul.total, 420);
+    const u = unite(calcul.chocs.reduce((m, c) => Math.max(m, c.perdu), 0), calcul.total, 240);
     const trajets: Trajet[] = gardes.map((c) => ({ cle: `${c[0]}-${c[1]}`, de: liste[c[0]].lieu, vers: liste[c[1]].lieu, grains: grains(c[rang + 2], u) })).filter((x) => x.grains > 0);
     const peints = new Map(calcul.chocs.filter((c) => c.achetait > 0.0005 * calcul.total).map((c) => [liste[c.pays].m49, garde ? perte(theme.lie, theme.vif, c.part) : theme.lie]));
     peints.set(liste[pays].m49, garde ? "#FFFFFF" : theme.vif);
@@ -54,6 +54,7 @@ export function EtSi({ monde }: { monde: Monde }) {
       vue: milieu(liste[pays].lieu, calcul.visibles.map((c) => ({ lieu: liste[c.pays].lieu, part: 0.3 }))),
       couches: [{ forme: id, taille: tailleGrain(id, trajets.reduce((s, x) => s + x.grains, 0)), flux: trajets }],
       peints,
+      tetes: garde ? calcul.visibles.map((c) => ({ m49: liste[c.pays].m49, humeur: "peine" as const })) : [{ m49: liste[pays].m49, humeur: "joie" as const }],
       description: t("Un globe où les pays qui perdraient le plus sont les plus foncés.", "A globe where the countries that would lose the most are the darkest."),
       etiquette: (m49) => {
         const i = liste.findIndex((p) => p.m49 === m49);
@@ -146,8 +147,8 @@ export function EtSi({ monde }: { monde: Monde }) {
                     </span>
                     <strong>{garde ? `− ${pourcent(c.part)}` : court(c.perdu)}</strong>
                     <span className="serie">
-                      <Grains forme={id} n={n} large pales={garde} />
-                      <Grains forme={id} n={20 - n} large />
+                      <Grains forme={id} n={n} triste={garde} />
+                      <Grains forme={id} n={20 - n} />
                     </span>
                   </li>
                 );
@@ -155,8 +156,8 @@ export function EtSi({ monde }: { monde: Monde }) {
             </ol>
             <p className="note">
               {t(
-                `Chaque rangée compte 20 grains : tout ce que le pays a acheté en ${complete}. ${garde ? "Les grains pâles viendraient à manquer." : ""}`,
-                `Each row has 20 grains: everything the country bought in ${complete}. ${garde ? "The pale ones would go missing." : ""}`,
+                `Chaque rangée compte 20 grains : tout ce que le pays a acheté en ${complete}. ${garde ? "Les grains tristes viendraient à manquer." : ""}`,
+                `Each row has 20 grains: everything the country bought in ${complete}. ${garde ? "The sad ones would go missing." : ""}`,
               )}
             </p>
             <p className="note">

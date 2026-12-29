@@ -13,7 +13,7 @@ import { langue, t, titrer } from "../lib/langue";
 import { a, de, nomPays } from "../lib/pays";
 import { type Scene, useScene } from "../lib/scene";
 
-const GRAINS = 40; // par ingrédient : un grain vaut 2,5 % de ce qu'on y mange
+const GRAINS = 25; // par ingrédient : un grain vaut 4 % de ce qu'on y mange
 
 export function Assiette({ monde }: { monde: Monde }) {
   const params = useParams();
@@ -49,7 +49,7 @@ export function Assiette({ monde }: { monde: Monde }) {
       for (const o of venus) if (o.part >= 0.02) peints.set(liste[o.pays!].m49, theme.lie);
       return {
         forme,
-        taille: 0.052 * taille,
+        taille: 0.078 * taille,
         flux: venus.map((o) => ({ cle: `${x.id}-${o.pays}`, de: liste[o.pays!].lieu, vers: liste[pays].lieu, grains: Math.round(o.part * GRAINS) })).filter((f) => f.grains > 0),
       };
     });
@@ -61,6 +61,7 @@ export function Assiette({ monde }: { monde: Monde }) {
       vue: milieu(liste[pays].lieu, loin.map((o) => ({ lieu: liste[o.pays!].lieu, part: o.part / lignes.length }))),
       couches,
       peints,
+      tetes: [{ m49: liste[pays].m49, humeur: "joie" }],
       description: t(`Un globe où les ingrédients convergent vers ${nomPays(liste[pays].iso)}.`, `A globe where the ingredients converge on ${nomPays(liste[pays].iso)}.`),
       etiquette: (m49) => {
         const i = liste.findIndex((p) => p.m49 === m49);

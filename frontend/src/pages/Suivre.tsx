@@ -15,9 +15,9 @@ import { langue, t, titrer } from "../lib/langue";
 import { a, de, le, majuscule, nomPays } from "../lib/pays";
 import { type Scene, useScene } from "../lib/scene";
 
-const TAILLE = 0.046;
+const TAILLE = 0.07;
 /** Les longs trajets ou les grains peu nombreux restent visibles. */
-export const tailleGrain = (id: IdAliment, n: number) => TAILLE * aliment(id).taille * Math.min(1.45, Math.max(0.85, (260 / Math.max(n, 1)) ** 0.35));
+export const tailleGrain = (id: IdAliment, n: number) => TAILLE * aliment(id).taille * Math.min(1.35, Math.max(0.8, (150 / Math.max(n, 1)) ** 0.35));
 
 export function Suivre({ monde }: { monde: Monde }) {
   const params = useParams();
@@ -101,6 +101,7 @@ export function Suivre({ monde }: { monde: Monde }) {
       vue: milieu(centre, parts.slice(0, 5).map((p) => ({ lieu: liste[p.pays].lieu, part: p.tonnes / total }))),
       couches: [{ forme: id, taille: tailleGrain(id, nombre), flux: trajets }],
       peints,
+      tetes: pays === null ? parts.slice(0, 3).map((p) => ({ m49: liste[p.pays].m49, humeur: "joie" })) : [{ m49: liste[pays].m49, humeur: "joie" }],
       description: t(
         `Un globe où circulent des grains : ${parts.slice(0, 3).map((p) => `${nomPays(liste[p.pays].iso)}, ${tonnes(p.tonnes)}`).join(" ; ")}.`,
         `A globe with flowing grains: ${parts.slice(0, 3).map((p) => `${nomPays(liste[p.pays].iso)}, ${tonnes(p.tonnes)}`).join("; ")}.`,
@@ -278,10 +279,10 @@ export function Suivre({ monde }: { monde: Monde }) {
       <aside className="bas" aria-label={t("Légende et année", "Key and year")}>
         {premier && (
           <p className="unite">
-            <img src={`/img/${dernier.id}.webp`} alt="" width="34" height="34" />1 {m.grain} = {tonnes(u)}
+            <img src={`/img/${dernier.id}.webp`} alt="" width="42" height="42" />1 {m.grain} = {tonnes(u)}
           </p>
         )}
-        <Annees annees={annees} rang={rang} choisir={(i) => aller(lien(id, iso, { an: annees[i], sens: (adresse.get("sens") as Sens) ?? undefined }), { replace: true, preventScrollReset: true })} />
+        <Annees image={`/img/${dernier.id}.webp`} annees={annees} rang={rang} choisir={(i) => aller(lien(id, iso, { an: annees[i], sens: (adresse.get("sens") as Sens) ?? undefined }), { replace: true, preventScrollReset: true })} />
       </aside>
       <Aliments choisi={id} choisir={(x) => aller(lien(x, aliment(x).depart))} />
     </>

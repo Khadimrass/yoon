@@ -40,92 +40,92 @@ export const ALIMENTS = {
   cacao: {
     fr: { titre: "Cacao", article: "Le ", nom: "cacao", grain: "fève" },
     en: { titre: "Cocoa", article: "", nom: "cocoa", grain: "bean" },
-    pluriel: false, feminin: false, depart: "ci", taille: 1, theme: theme("B97850 2A1007 D9A47C F0CFAE D39B70 FFF3E2 B0124F"),
+    pluriel: false, feminin: false, depart: "ci", taille: 1, theme: theme("F0C4A4 4F2318 FBE9D8 DDA37E C98D67 FFF4E6 F0597F"),
   },
   cafe: {
     fr: { titre: "Café", article: "Le ", nom: "café", grain: "grain" },
     en: { titre: "Coffee", article: "", nom: "coffee", grain: "bean" },
-    pluriel: false, feminin: false, depart: "br", taille: 0.95, theme: theme("4E2A1B FFF0DF 8A5A3E C99D78 9A6846 F6E3CD F2A33A"),
+    pluriel: false, feminin: false, depart: "br", taille: 0.95, theme: theme("D2B097 3B1D12 F3E4D5 AF8568 95694D FBF1E4 E8583A"),
   },
   the: {
     fr: { titre: "Thé", article: "Le ", nom: "thé", grain: "feuille" },
     en: { titre: "Tea", article: "", nom: "tea", grain: "leaf" },
-    pluriel: false, feminin: false, depart: "ke", taille: 1.15, theme: theme("5FAF6B 0B2A14 A5D79C E6F1B4 9CCF8C FFFFFF D6431B"),
+    pluriel: false, feminin: false, depart: "ke", taille: 1.15, theme: theme("B4E0AE 1E4A2A E9F8E0 8CCB8B 72B474 F8FFEC F0567A"),
   },
   riz: {
     fr: { titre: "Riz", article: "Le ", nom: "riz", grain: "grain" },
     en: { titre: "Rice", article: "", nom: "rice", grain: "grain" },
-    pluriel: false, feminin: false, depart: "in", taille: 1.35, theme: theme("DDEFD0 0E3340 7CC3DB 86BF45 6CA332 DDF0A6 E8461E"),
+    pluriel: false, feminin: false, depart: "in", taille: 1.35, theme: theme("D8F1EE 2A4A5E B0E1F2 B4DD97 97C67A F3FBDA F0567A"),
   },
   ble: {
     fr: { titre: "Blé", article: "Le ", nom: "blé", grain: "grain" },
     en: { titre: "Wheat", article: "", nom: "wheat", grain: "grain" },
-    pluriel: false, feminin: false, depart: "ru", taille: 1, theme: theme("E5B65A 352207 F6DDA0 A9B95C 8D9E42 E6EBB4 B5301C"),
+    pluriel: false, feminin: false, depart: "ru", taille: 1, theme: theme("F9DB97 5A3B12 FFF4D4 E3B866 CB9C48 FFFAEA E2557F"),
   },
   mais: {
     fr: { titre: "Maïs", article: "Le ", nom: "maïs", grain: "grain" },
     en: { titre: "Corn", article: "", nom: "corn", grain: "kernel" },
-    pluriel: false, feminin: false, depart: "br", taille: 0.95, theme: theme("F9B916 332200 FFEDB3 7FB03A 66952A D5E9A2 C9321F"),
+    pluriel: false, feminin: false, depart: "br", taille: 0.95, theme: theme("FFDC6B 574000 FFF6CF A5D47B 87BB5C F1FAD3 F0573F"),
   },
   banane: {
     fr: { titre: "Banane", article: "Les ", nom: "bananes", grain: "banane" },
     en: { titre: "Banana", article: "", nom: "bananas", grain: "banana" },
-    pluriel: true, feminin: true, depart: "ec", taille: 1.7, theme: theme("FFE04A 332900 FFC928 72B954 599F3D D5EFA9 D6336C"),
+    pluriel: true, feminin: true, depart: "ec", taille: 1.7, theme: theme("FFED8F 5A4700 FFE066 A5DA97 84C076 EBF9D8 F0567A"),
   },
   mangue: {
     fr: { titre: "Mangue", article: "Les ", nom: "mangues", grain: "mangue" },
     en: { titre: "Mango", article: "", nom: "mangoes", grain: "mango" },
-    pluriel: true, feminin: true, depart: "pe", taille: 1.05, theme: theme("FF8066 3D0E08 FFC95C 8CBF52 72A53B E1F2B5 9C1458"),
+    pluriel: true, feminin: true, depart: "pe", taille: 1.05, theme: theme("FFB99A 6B2A1A FFE2A2 A5D98A 86C06B EAF8D2 D43F86"),
   },
   orange: {
     fr: { titre: "Orange", article: "Les ", nom: "oranges", grain: "orange" },
     en: { titre: "Orange", article: "", nom: "oranges", grain: "orange" },
-    pluriel: true, feminin: true, depart: "eg", taille: 0.85, theme: theme("FF9A2E 3A1700 FFD08A 6FAE4A 589535 D9EEB0 C22A3A"),
+    pluriel: true, feminin: true, depart: "eg", taille: 0.85, theme: theme("FFC583 6A3208 FFEBCB A2D687 82BD67 E9F7D0 EE4D66"),
   },
   oignon: {
     fr: { titre: "Oignon", article: "Les ", nom: "oignons", grain: "oignon" },
     en: { titre: "Onion", article: "", nom: "onions", grain: "onion" },
-    pluriel: true, feminin: false, depart: "nl", taille: 0.95, theme: theme("C77BA6 33061F F2D3E3 A5C979 89AF5C E3F1C6 7A1048"),
+    pluriel: true, feminin: false, depart: "nl", taille: 0.95, theme: theme("E6BCE1 5A2352 FAE8F7 BBDD9B 9BC47A EFF8DC D43F8E"),
   },
   tomate: {
     fr: { titre: "Tomate", article: "Les ", nom: "tomates", grain: "tomate" },
     en: { titre: "Tomato", article: "", nom: "tomatoes", grain: "tomato" },
-    pluriel: true, feminin: true, depart: "ma", taille: 0.95, theme: theme("D0302C FFFFFF F7AC9C 6CB155 549A3E D8EFBC FFD23F"),
+    pluriel: true, feminin: true, depart: "ma", taille: 0.95, theme: theme("FFABA6 6B1F22 FFE1DC A0D58E 7FBD6C E6F6D8 D92C48"),
   },
   patate: {
     fr: { titre: "Patate", article: "Les ", nom: "patates", grain: "patate" },
     en: { titre: "Potato", article: "", nom: "potatoes", grain: "potato" },
-    pluriel: true, feminin: true, depart: "fr", taille: 1, theme: theme("E2BE85 33210A F7E8C8 9BB86A 81A04F DDE9BC B5301C"),
+    pluriel: true, feminin: true, depart: "fr", taille: 1, theme: theme("F0D8AC 5A4018 FCF3DD BCD592 9DBB70 EFF6D8 E2557F"),
   },
   arachide: {
     fr: { titre: "Arachide", article: "Les ", nom: "arachides", grain: "arachide" },
     en: { titre: "Peanut", article: "", nom: "peanuts", grain: "peanut" },
-    pluriel: true, feminin: true, depart: "sn", taille: 1.15, theme: theme("D99A5C 331A05 F8E0C0 8FB25A 759843 DAE8B4 B0124F"),
+    pluriel: true, feminin: true, depart: "sn", taille: 1.15, theme: theme("F2C894 5E3714 FEEFD5 B1D486 91B865 EBF5D3 DE4F74"),
   },
   soja: {
     fr: { titre: "Soja", article: "Le ", nom: "soja", grain: "grain" },
     en: { titre: "Soy", article: "", nom: "soybeans", grain: "bean" },
-    pluriel: false, feminin: false, depart: "br", taille: 0.85, theme: theme("A9C66C 1E2E08 E8F0C9 78A84A 608F34 D3E7A6 D6431B"),
+    pluriel: false, feminin: false, depart: "br", taille: 0.85, theme: theme("CFE49B 3B4E14 F3F9DB 9FCA76 7FB056 EAF6CF F0603F"),
   },
   huile: {
     fr: { titre: "Palme", article: "L’", nom: "huile de palme", grain: "fruit" },
     en: { titre: "Palm oil", article: "", nom: "palm oil", grain: "fruit" },
-    pluriel: false, feminin: true, depart: "id", taille: 1, theme: theme("E0562A 2A0804 FFC593 5E9E4B 488637 CFE8B2 7A0F2E"),
+    pluriel: false, feminin: true, depart: "id", taille: 1, theme: theme("FFB48C 6A2412 FFE6D0 9BCF86 7CB566 E5F5D4 D2335A"),
   },
   sucre: {
     fr: { titre: "Sucre", article: "Le ", nom: "sucre", grain: "morceau" },
     en: { titre: "Sugar", article: "", nom: "sugar", grain: "cube" },
-    pluriel: false, feminin: false, depart: "br", taille: 0.95, theme: theme("F1F4F1 1B2B33 A9DCEB A8CF72 8EB757 E2F1C4 E0357A"),
+    pluriel: false, feminin: false, depart: "br", taille: 0.95, theme: theme("FBDDEA 5B3550 CBEAFB C6E4B0 A5CB8C EEF8E2 EE5A97"),
   },
   poivre: {
     fr: { titre: "Poivre", article: "Le ", nom: "poivre", grain: "grain" },
     en: { titre: "Pepper", article: "", nom: "pepper", grain: "peppercorn" },
-    pluriel: false, feminin: false, depart: "vn", taille: 0.8, theme: theme("3A3431 F8EFE7 978A81 C2B6A9 A3968A F6ECE0 E0483A"),
+    pluriel: false, feminin: false, depart: "vn", taille: 0.8, theme: theme("C9C2D4 37303F ECE8F2 ABA2BA 9087A2 F9F6FC E8506B"),
   },
   vanille: {
     fr: { titre: "Vanille", article: "La ", nom: "vanille", grain: "gousse" },
     en: { titre: "Vanilla", article: "", nom: "vanilla", grain: "pod" },
-    pluriel: false, feminin: true, depart: "mg", taille: 1.9, theme: theme("F3E2A9 332008 FFF7DD A9C06A 90A951 E2EBBB B0124F"),
+    pluriel: false, feminin: true, depart: "mg", taille: 1.9, theme: theme("FFF0C4 5C4320 FFE3A0 C1DB9C A2C17A EFF6DC EE5F7D"),
   },
 } satisfies Record<string, Aliment>;
 
@@ -178,7 +178,7 @@ export function ingredient(id: IdIngredient): { nom: string; forme: Forme; taill
 
 /** Les plats, avec un pays où on les mange et des couleurs qui leur ressemblent. */
 export const PLATS = {
-  thieboudienne: { fr: ["Un ", "thiéboudienne"], en: ["A ", "thieboudienne"], pays: "sn", theme: theme("A6DCEB 0E3340 5FB8D9 8CC63F 6FA62B D7EC9A D6431B") },
+  thieboudienne: { fr: ["Un ", "thiéboudienne"], en: ["A ", "thieboudienne"], pays: "sn", theme: theme("B9E4F4 25465E 8DD0EE B1DE89 90C468 F0FACF F0523F") },
   yassa: { fr: ["Un ", "yassa au poulet"], en: ["A ", "chicken yassa"], pays: "sn", theme: ALIMENTS.oignon.theme },
   mafe: { fr: ["Un ", "mafé"], en: ["A ", "mafe"], pays: "ml", theme: ALIMENTS.arachide.theme },
   jollof: { fr: ["Un ", "riz jollof"], en: ["A ", "jollof rice"], pays: "ng", theme: ALIMENTS.huile.theme },

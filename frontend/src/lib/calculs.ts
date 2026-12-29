@@ -54,9 +54,9 @@ export function rond(x: number): number {
   return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((k) => k * e >= x * 0.985)! * e;
 }
 
-const PAR_LIGNE = 31;
+export const PAR_LIGNE = 20;
 /** Ce que vaut un grain : le plus gros échange tient sur deux lignes, et le globe ne déborde pas. */
-export const unite = (plusGros: number, total: number, maxGrains = 650) => rond(Math.max(plusGros / (2 * PAR_LIGNE), total / maxGrains, 0.1));
+export const unite = (plusGros: number, total: number, maxGrains = 340) => rond(Math.max(plusGros / (2 * PAR_LIGNE), total / maxGrains, 0.1));
 export const grains = (tonnes: number, u: number) => Math.round(tonnes / u);
 
 /** Ce qu'un pays mange d'un ingrédient : ce qu'il récolte et garde, et ce qu'il achète. */
