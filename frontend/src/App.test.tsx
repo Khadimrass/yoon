@@ -48,6 +48,26 @@ it("montre les achats d'un pays qui ne vend pas, et passe au client d'un clic", 
   await waitFor(async () => expect(await titre()).toMatch(/^Le cacao du Ghana part d’abord/));
 });
 
+it("montre tous les pays, et on peut en choisir un", async () => {
+  ouvrir("/riz/in");
+  await titre();
+  await userEvent.click(screen.getByRole("button", { name: "Voir les 157 pays" }));
+  const boite = await screen.findByRole("dialog", { name: "157 pays acheteurs" });
+  expect(within(boite).getAllByRole("listitem")).toHaveLength(157);
+  await userEvent.click(within(boite).getByRole("button", { name: /^Togo/ }));
+  await waitFor(async () => expect(await titre()).toMatch(/^Le riz qui arrive au Togo/));
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+it("passe de ce que le pays vend à ce qu'il achète, et revient", async () => {
+  ouvrir("/oignon/nl");
+  expect(await titre()).toBe("Les oignons des Pays-Bas partent d’abord au Sénégal");
+  await userEvent.click(screen.getByRole("button", { name: "Voir ce que le pays achète" }));
+  await waitFor(async () => expect(await titre()).toMatch(/^Les oignons qui arrivent aux Pays-Bas viennent d’abord/));
+  await userEvent.click(screen.getByRole("button", { name: "Voir ce que le pays vend" }));
+  await waitFor(async () => expect(await titre()).toMatch(/^Les oignons des Pays-Bas partent/));
+});
+
 it("cherche un pays dans la liste ouverte depuis le titre", async () => {
   ouvrir("/riz/in");
   await titre();

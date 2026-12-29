@@ -25,7 +25,6 @@ export function Suivre({ monde }: { monde: Monde }) {
   const [adresse] = useSearchParams();
   const aller = useNavigate();
   const { donnee: flux, cle, erreur, recommencer } = useFlux(id);
-  const [tout, montrerTout] = useState(false);
 
   const { annees, pays: liste, parIso } = monde;
   const demande = params.pays ?? aliment(id).depart;
@@ -170,7 +169,6 @@ export function Suivre({ monde }: { monde: Monde }) {
   const revend = sens === "vente" && recolte !== null && recolte < 0.2 * total;
   const autreSens: Sens = sens === "vente" ? "achat" : "vente";
   const autreVolume = autreSens === "vente" ? dernier.vue.ventes : dernier.vue.achats;
-  const montres = tout ? parts : parts.slice(0, 6);
   const provisoire = an > monde.complete;
 
   return (
@@ -252,7 +250,7 @@ export function Suivre({ monde }: { monde: Monde }) {
         )}
 
         <ol className="liste">
-          {montres.map((x) => (
+          {parts.slice(0, 6).map((x) => (
             <li key={x.pays}>
               <button type="button" onClick={() => aller(lien(dernier.id, liste[x.pays].iso.toLowerCase()))}>
                 <span className="nom">{nomPays(liste[x.pays].iso)}</span>
@@ -264,12 +262,16 @@ export function Suivre({ monde }: { monde: Monde }) {
         </ol>
         <div className="liens">
           {parts.length > 6 && (
-            <button type="button" aria-expanded={tout} onClick={() => montrerTout(!tout)}>
-              {tout ? t("Voir moins de pays", "Show fewer countries") : t(`Voir les ${parts.length} pays`, `See all ${parts.length} countries`)}
-            </button>
+            <Choix
+              classe="pilule"
+              mot={t(`Voir les ${parts.length} pays`, `See all ${parts.length} countries`)}
+              titre={p && sens === "vente" ? t(`${parts.length} pays acheteurs`, `${parts.length} buying countries`) : t(`${parts.length} pays vendeurs`, `${parts.length} selling countries`)}
+              options={parts.map((x) => ({ id: liste[x.pays].iso.toLowerCase(), nom: nomPays(liste[x.pays].iso), detail: court(x.tonnes) }))}
+              choisir={(x) => aller(lien(dernier.id, x))}
+            />
           )}
           {p && autreVolume > 0 && (
-            <button type="button" onClick={() => aller(lien(dernier.id, iso, { sens: autreSens }))}>
+            <button type="button" className="pilule" onClick={() => aller(lien(dernier.id, iso, { sens: autreSens }))}>
               {autreSens === "achat" ? t("Voir ce que le pays achète", "See what the country buys") : t("Voir ce que le pays vend", "See what the country sells")}
             </button>
           )}

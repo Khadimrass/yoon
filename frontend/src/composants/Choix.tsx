@@ -10,12 +10,12 @@ export interface Option {
 }
 const simple = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-/** Un mot du titre qui se change : il ouvre une liste où l'on peut chercher. */
-export function Choix({ mot, titre, options, choisir, chercher = true }: { mot: ReactNode; titre: string; options: Option[]; choisir: (id: string) => void; chercher?: boolean }) {
+/** Un mot du titre, ou un bouton, qui ouvre une liste où l'on peut chercher. */
+export function Choix({ mot, titre, options, choisir, chercher = true, classe = "mot" }: { mot: ReactNode; titre: string; options: Option[]; choisir: (id: string) => void; chercher?: boolean; classe?: string }) {
   const [ouvert, ouvrir] = useState(false);
   return (
     <>
-      <button type="button" className="mot" aria-haspopup="dialog" title={titre} onClick={() => ouvrir(true)}>
+      <button type="button" className={classe} aria-haspopup="dialog" title={titre} onClick={() => ouvrir(true)}>
         {mot}
       </button>
       {/* Hors du titre : un lecteur d'écran lirait sinon toute la liste avec lui */}
