@@ -2,7 +2,7 @@
 
 [Français](README.md) | **English**
 
-**Where does our food come from?** Yoon ("path" in Wolof) follows 18 foods across a 3D globe, from country to country, from 1995 to 2024. Actual cocoa beans and grains of rice travel along the routes, and each one stands for the same number of tonnes.
+**Where does our food come from?** Yoon ("path" in Wolof) follows 18 foods across a 3D globe, from country to country, from 1995 to 2024. Cocoa beans and grains of rice hop along the routes, each with a little face, and each one stands for the same number of tonnes.
 
 The screenshots show the French version of the site.
 
@@ -15,7 +15,7 @@ The screenshots show the French version of the site.
 ## What the site does
 
 - **Follow**: a food, a country, a year. Words in the headline can be changed with a click, and the page takes on the color of the food.
-- **What if**: a country keeps everything it sells. Who would lose the largest share of their purchases, and how much more would the other sellers have to export?
+- **What if**: a country keeps everything it sells. The countries that would run short turn sad. Who would lose the largest share of their purchases, and how much more would the other sellers have to export?
 - **My plate**: 10 dishes, from thieboudienne to pizza, and where each ingredient comes from depending on the country where they are eaten.
 - In English and French (`?lang=en`). Every view has its own address to share.
 
@@ -43,7 +43,7 @@ The idea of judging each country by its disagreements comes from CEPII's [BACI](
 ## How it is built
 
 - **Data**: Python and DuckDB. A GitHub Actions job downloads the FAO files every month, reconciles them, runs the tests, then saves 20 small JSON files.
-- **Site**: React, TypeScript, Vite and three.js, with no server. The 33 foods in 3D are sculpted in code from a sphere or a cube; all grains of the same shape are drawn in a single call (`InstancedMesh`).
+- **Site**: React, TypeScript, Vite and three.js, with no server. The 33 foods in 3D and their faces are sculpted in code from a sphere or a cube; all grains of the same shape are drawn in a single call (`InstancedMesh`).
 - **Accessibility**: everything the globe shows also exists as text, the keyboard is enough, animations stop when the system asks for it, and the contrast of every color is tested.
 - **Tests**: pytest for the reconciliation, Vitest and Testing Library for the site, on the real data.
 

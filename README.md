@@ -2,7 +2,7 @@
 
 **Français** | [English](README.en.md)
 
-**D'où vient ce qu'on mange ?** Yoon (« chemin » en wolof) suit 18 aliments sur un globe en 3D, de pays en pays, de 1995 à 2024. De vraies fèves de cacao, de vrais grains de riz circulent : chacun vaut le même nombre de tonnes.
+**D'où vient ce qu'on mange ?** Yoon (« chemin » en wolof) suit 18 aliments sur un globe en 3D, de pays en pays, de 1995 à 2024. Des fèves de cacao et des grains de riz y sautillent, avec un visage : chacun vaut le même nombre de tonnes.
 
 ![Le cacao de Côte d'Ivoire part d'abord aux Pays-Bas](docs/captures/suivre.webp)
 
@@ -13,7 +13,7 @@
 ## Ce que fait le site
 
 - **Suivre** : un aliment, un pays, une année. La phrase du titre se change d'un clic, et la page prend la couleur de l'aliment.
-- **Et si** : un pays garde toute sa production. Qui perdrait le plus de ses achats, et combien les autres vendeurs devraient-ils exporter en plus ?
+- **Et si** : un pays garde toute sa production. Les pays qui en manqueraient deviennent tristes. Qui perdrait le plus de ses achats, et combien les autres vendeurs devraient-ils exporter en plus ?
 - **Mon assiette** : 10 plats, du thiéboudienne à la pizza, et l'origine de chaque ingrédient selon le pays où on les mange.
 - En français et en anglais (`?lang=en`). Chaque vue a son adresse, à partager.
 
@@ -41,7 +41,7 @@ L'idée de juger chaque pays sur ses désaccords vient de la base [BACI](https:/
 ## Comment c'est fait
 
 - **Données** : Python et DuckDB. Une tâche GitHub Actions télécharge les fichiers de la FAO chaque mois, les réconcilie, lance les tests, puis enregistre 20 petits fichiers JSON.
-- **Site** : React, TypeScript, Vite et three.js, sans serveur. Les 33 aliments en 3D sont sculptés en code à partir d'une boule ou d'un cube ; tous les grains d'une même forme sont dessinés en un seul appel (`InstancedMesh`).
+- **Site** : React, TypeScript, Vite et three.js, sans serveur. Les 33 aliments en 3D et leurs visages sont sculptés en code à partir d'une boule ou d'un cube ; tous les grains d'une même forme sont dessinés en un seul appel (`InstancedMesh`).
 - **Accessibilité** : tout ce que montre le globe existe en texte, le clavier suffit, les animations s'arrêtent si le système le demande, et le contraste de chaque couleur est testé.
 - **Tests** : pytest pour la réconciliation, Vitest et Testing Library pour le site, sur les vraies données.
 

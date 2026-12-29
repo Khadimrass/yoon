@@ -2,7 +2,7 @@
 
 ## L'idée en trois phrases
 
-On ne sait pas d'où vient ce qu'on mange. Yoon prend les échanges déclarés à la FAO par tous les pays depuis 1995, corrige leurs contradictions, et les montre sur un globe où circulent de vrais grains. On peut aussi demander qui manquerait de cacao si la Côte d'Ivoire gardait le sien, ou d'où viennent les ingrédients d'un thiéboudienne à Dakar.
+On ne sait pas d'où vient ce qu'on mange. Yoon prend les échanges déclarés à la FAO par tous les pays depuis 1995, corrige leurs contradictions, et les montre sur un globe où sautillent des grains. On peut aussi demander qui manquerait de cacao si la Côte d'Ivoire gardait le sien, ou d'où viennent les ingrédients d'un thiéboudienne à Dakar.
 
 ## Les choix techniques
 
@@ -11,6 +11,8 @@ On ne sait pas d'où vient ce qu'on mange. Yoon prend les échanges déclarés �
 - **Pas de serveur du tout.** Les données changent une fois par an : elles sont calculées dans GitHub Actions et servies comme des fichiers. Le site ne s'endort jamais et ne coûte rien.
 - **Un grain = un nombre fixe de tonnes**, le même pour toutes les années. En faisant défiler les années, on voit vraiment les volumes grandir.
 - **InstancedMesh.** Des centaines de grains, mais un seul appel de dessin par forme.
+- **Un visage posé par lancer de rayon.** Pour chaque aliment, un rayon trouve la surface à l'endroit de l'œil, de la joue ou de la bouche. Le même code marche pour une banane courbée et pour un cube. Le visage est ensuite fondu dans la forme : aucun appel de dessin en plus.
+- **L'humeur dit quelque chose.** Dans « Et si », les pays et les grains tristes sont ceux qui manqueraient.
 - **three.js chargé à part.** Le titre et les chiffres s'affichent avant le globe.
 
 ## Huit questions probables
