@@ -88,12 +88,13 @@ export function Monde({ scene, pays }: { scene: Scene; pays: Pays[] }) {
     };
   }, [pays]);
 
-  const { theme, peints, couches, cle, vue } = scene;
+  const { theme, peints, tetes, couches, cle, vue } = scene;
   useEffect(() => {
     globe.current?.colorer(theme);
     globe.current?.peindre(peints, lieux.current);
+    globe.current?.animer(tetes, lieux.current);
     reveiller.current();
-  }, [theme, peints, etat]);
+  }, [theme, peints, tetes, etat]);
   useEffect(() => {
     globe.current?.circuler(couches);
     reveiller.current();

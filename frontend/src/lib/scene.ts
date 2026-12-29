@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect } from "react";
-import type { Couche } from "../globe/globe";
+import type { Couche, Tete } from "../globe/globe";
 import type { LonLat } from "../globe/sphere";
 import { ALIMENTS, type Theme } from "./aliments";
 
@@ -12,6 +12,8 @@ export interface Scene {
   couches: Couche[];
   /** Couleur de chaque pays, par son code M49. */
   peints: Map<string, string>;
+  /** Les pays qui ont un visage. */
+  tetes: Tete[];
   /** Ce que dit le globe à qui ne le voit pas. */
   description: string;
   /** La petite étiquette au survol d'un pays, par son code M49. */
@@ -24,6 +26,7 @@ export const SCENE_VIDE: Scene = {
   vue: [-6, 24],
   couches: [],
   peints: new Map(),
+  tetes: [],
   description: "",
   etiquette: () => null,
   choisir: () => {},
