@@ -12,8 +12,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/anybody": "^6.0.1",
-    "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource/cherry-bomb-one": "^6.0.1",
+    "@fontsource/m-plus-rounded-1c": "^6.0.1",
     "d3-geo": "^3.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -18,17 +18,7 @@ function Langues() {
   );
 }
 
-/** Une teinte claire et une teinte sombre du contour : les grains restent lisibles sur un fond de leur couleur. */
-export function variables(c: Theme): CSSProperties {
-  const encreSombre = parseInt(c.encre.slice(1, 3), 16) < 128;
-  return {
-    "--fond": c.fond,
-    "--encre": c.encre,
-    "--vif": c.vif,
-    "--contour": encreSombre ? `drop-shadow(0 0 .6px ${c.encre}) drop-shadow(0 1px .8px ${c.encre}99)` : `drop-shadow(0 0 .7px ${c.encre}) drop-shadow(0 0 .7px ${c.encre}99)`,
-    "--ombre": encreSombre ? "drop-shadow(0 1px 1px rgba(20,12,8,.45))" : "drop-shadow(0 0 1px rgba(255,240,225,.95))",
-  } as CSSProperties;
-}
+const variables = (c: Theme) => ({ "--fond": c.fond, "--encre": c.encre, "--vif": c.vif }) as CSSProperties;
 
 /** L'en-tête, le globe commun à toutes les pages, et la page. */
 export function Cadre({ monde, children }: { monde: Donnees; children: ReactNode }) {
@@ -54,7 +44,11 @@ export function Cadre({ monde, children }: { monde: Donnees; children: ReactNode
       </a>
       <header className="entete">
         <Link to="/" className="marque">
-          yoon
+          <span className="visage" aria-hidden="true">
+            y<i />
+            <i />n
+          </span>
+          <span className="cache">Yoon</span>
         </Link>
         <nav aria-label={t("Pages", "Pages")}>
           <Link to={suite} aria-current={suivre ? "page" : undefined}>

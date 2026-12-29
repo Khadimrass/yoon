@@ -9,7 +9,7 @@ const precharger: Plugin = {
     order: "post",
     handler: (_html, { bundle }) =>
       Object.keys(bundle ?? {})
-        .filter((f) => /(anybody-latin-standard|onest-latin-wght)-normal.*\.woff2$/.test(f))
+        .filter((f) => /(cherry-bomb-one-latin-400|m-plus-rounded-1c-latin-500)-normal.*\.woff2$/.test(f))
         .map((f) => ({ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", href: `/${f}`, crossorigin: true }, injectTo: "head" as const })),
   },
 };

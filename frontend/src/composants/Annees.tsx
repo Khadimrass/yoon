@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { t } from "../lib/langue";
 
 /** La barre des années, et un bouton pour les faire défiler. */
-export function Annees({ annees, rang, choisir }: { annees: number[]; rang: number; choisir: (i: number) => void }) {
+export function Annees({ annees, rang, image, choisir }: { annees: number[]; rang: number; image: string; choisir: (i: number) => void }) {
   const [joue, jouer] = useState(false);
   const suivre = useRef(choisir);
   useEffect(() => void (suivre.current = choisir));
@@ -34,7 +34,7 @@ export function Annees({ annees, rang, choisir }: { annees: number[]; rang: numb
         value={rang}
         aria-label={t("Année", "Year")}
         aria-valuetext={String(annees[rang])}
-        style={{ "--part": `${(100 * rang) / dernier}%` } as React.CSSProperties}
+        style={{ "--part": `${(100 * rang) / dernier}%`, "--curseur": `url(${image})` } as React.CSSProperties}
         onChange={(e) => (jouer(false), choisir(Number(e.target.value)))}
       />
       <output>{annees[rang]}</output>
