@@ -2,6 +2,8 @@
 
 [Français](README.md) | **English**
 
+**Live, in English and French: https://yoon-mz67.onrender.com/?lang=en**
+
 **Where does our food come from?** Yoon ("path" in Wolof) follows 18 foods across a 3D globe, from country to country, from 1995 to 2024. Cocoa beans and grains of rice hop along the routes, each with a little face, and each one stands for the same number of tonnes.
 
 The screenshots show the French version of the site.

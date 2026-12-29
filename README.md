@@ -2,6 +2,8 @@
 
 **Français** | [English](README.en.md)
 
+**En ligne, en français et en anglais : https://yoon-mz67.onrender.com**
+
 **D'où vient ce qu'on mange ?** Yoon (« chemin » en wolof) suit 18 aliments sur un globe en 3D, de pays en pays, de 1995 à 2024. Des fèves de cacao et des grains de riz y sautillent, avec un visage : chacun vaut le même nombre de tonnes.
 
 ![Le cacao de Côte d'Ivoire part d'abord aux Pays-Bas](docs/captures/suivre.webp)
