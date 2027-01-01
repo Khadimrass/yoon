@@ -14,10 +14,10 @@
 
 ## Ce que fait le site
 
-- **Suivre** : un aliment, un pays, une année. La phrase du titre se change d'un clic, et la page prend la couleur de l'aliment.
+- **Suivre** : un aliment, un pays, une année. La phrase du titre se change d'un clic, et la page prend la couleur de l'aliment. Une petite barre par année montre trente ans d'évolution.
 - **Et si** : un pays garde toute sa production. Les pays qui en manqueraient deviennent tristes. Qui perdrait le plus de ses achats, et combien les autres vendeurs devraient-ils exporter en plus ?
 - **Mon assiette** : 10 plats, du thiéboudienne à la pizza, et l'origine de chaque ingrédient selon le pays où on les mange.
-- En français et en anglais (`?lang=en`). Chaque vue a son adresse, à partager.
+- En français et en anglais (`?lang=en`). Chaque vue a son adresse, à partager d'un clic. Et un bouton pour tirer une page au hasard.
 
 ## Les données
 

@@ -16,10 +16,10 @@ The screenshots show the French version of the site.
 
 ## What the site does
 
-- **Follow**: a food, a country, a year. Words in the headline can be changed with a click, and the page takes on the color of the food.
+- **Follow**: a food, a country, a year. Words in the headline can be changed with a click, and the page takes on the color of the food. One small bar per year shows how thirty years changed it.
 - **What if**: a country keeps everything it sells. The countries that would run short turn sad. Who would lose the largest share of their purchases, and how much more would the other sellers have to export?
 - **My plate**: 10 dishes, from thieboudienne to pizza, and where each ingredient comes from depending on the country where they are eaten.
-- In English and French (`?lang=en`). Every view has its own address to share.
+- In English and French (`?lang=en`). Every view has its own address, shared in one click. And a button picks a page at random.
 
 ## The data
 
