@@ -1,4 +1,4 @@
-import { arret, classement, combienPour, grains, origines, partenaires, rond, unite } from "./calculs";
+import { arret, classement, combienPour, evolution, grains, origines, partenaires, rond, unite, volumes } from "./calculs";
 import type { Flux } from "./donnees";
 
 // Pays 0 et 1 vendent ; 2 et 3 achètent. Deux années.
@@ -17,6 +17,19 @@ it("classe clients et fournisseurs, sans ceux qui n'ont rien échangé", () => {
   expect(partenaires(flux, 0, "vente", 1)).toEqual([{ pays: 2, tonnes: 90 }, { pays: 3, tonnes: 10 }]);
   expect(partenaires(flux, 3, "achat", 0)).toEqual([{ pays: 0, tonnes: 30 }]);
   expect(classement(flux, "vente", 0)).toEqual([{ pays: 0, tonnes: 80 }, { pays: 1, tonnes: 20 }]);
+});
+
+it("suit un pays ou le monde, année par année", () => {
+  expect(volumes(flux, 0, "vente")).toEqual([80, 100]);
+  expect(volumes(flux, 3, "achat")).toEqual([30, 100]);
+  expect(volumes(flux, null, "vente")).toEqual([100, 200]);
+});
+
+it("ne compare que ce qui se compare", () => {
+  expect(evolution([10, 11, 9, 10, 12, 15, 30], 6)).toBe(3);
+  expect(evolution([10, 11, 9, 10, 12, 15, 30], 3)).toBeNull(); // trop tôt
+  expect(evolution([0, 11, 9, 10, 12, 15, 30], 6)).toBeNull(); // rien au départ
+  expect(evolution([90, 11, 9, 10, 12, 15, 30], 6)).toBeNull(); // un pic au départ
 });
 
 it("compte les pays qu'il faut pour atteindre une part", () => {

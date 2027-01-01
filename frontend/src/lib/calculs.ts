@@ -27,6 +27,21 @@ export function classement(flux: Flux, sens: Sens, i: number): Part[] {
   return trier(m);
 }
 
+/** Ce qu'un pays vend ou achète, année par année. Sans pays : le commerce mondial. */
+export function volumes(flux: Flux, pays: number | null, sens: Sens): number[] {
+  if (pays === null) return flux.monde;
+  const t = flux.monde.map(() => 0);
+  for (const c of flux.couples) if ((sens === "vente" ? c[0] : c[1]) === pays) for (let i = 0; i < t.length; i++) t[i] += c[i + 2];
+  return t;
+}
+
+/** Combien de fois le volume de la première année. null quand comparer n'a pas de sens : trop peu d'années, ou un départ presque nul ou isolé. */
+export function evolution(v: number[], i: number): number | null {
+  const debut = v.slice(0, 5).sort((a, b) => a - b)[2];
+  if (i < 5 || v[i] <= 0 || v[0] < 0.01 * Math.max(...v) || v[0] < 0.4 * debut || v[0] > 2.5 * debut) return null;
+  return v[i] / v[0];
+}
+
 /** Combien de pays suffisent pour atteindre cette part du total. */
 export function combienPour(liste: Part[], part: number): number {
   const but = somme(liste) * part;

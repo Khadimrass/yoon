@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Aliments } from "../composants/Aliments";
+import { Aliments } from "../composants/Barre";
 import { Annees } from "../composants/Annees";
 import { Choix } from "../composants/Choix";
 import { Erreur } from "../composants/Erreur";
@@ -8,9 +8,9 @@ import { Grains } from "../composants/Grains";
 import type { Flux as Trajet } from "../globe/globe";
 import { milieu } from "../globe/sphere";
 import { aliment, estAliment, estPluriel, type IdAliment, IDS, mots } from "../lib/aliments";
-import { classement, combienPour, grains, type Part, partenaires, type Sens, somme, unite } from "../lib/calculs";
+import { classement, combienPour, evolution, grains, type Part, partenaires, type Sens, somme, unite, volumes } from "../lib/calculs";
 import { type Monde, useFlux } from "../lib/donnees";
-import { court, pourcent, tonnes } from "../lib/format";
+import { court, nombre, pourcent, tonnes } from "../lib/format";
 import { langue, t, titrer } from "../lib/langue";
 import { a, de, le, majuscule, nomPays } from "../lib/pays";
 import { type Scene, useScene } from "../lib/scene";
@@ -18,6 +18,20 @@ import { type Scene, useScene } from "../lib/scene";
 const TAILLE = 0.07;
 /** Les longs trajets ou les grains peu nombreux restent visibles. */
 export const tailleGrain = (id: IdAliment, n: number) => TAILLE * aliment(id).taille * Math.min(1.35, Math.max(0.8, (150 / Math.max(n, 1)) ** 0.35));
+
+/** Le titre des petites barres : ce qu'elles montrent, et de combien ça a changé. */
+function tendance(pays: number | null, sens: Sens, v: number[], i: number, annees: number[], complete: number): string {
+  const quoi = pays === null ? t("Commerce mondial", "World trade") : sens === "vente" ? t("Ventes du pays", "The country’s sales") : t("Achats du pays", "The country’s purchases");
+  const x = annees[i] > complete ? null : evolution(v, i);
+  const debut = annees[0];
+  if (x === null) return `${quoi}${t(", de ", ", ")}${debut} ${t("à", "to")} ${annees.at(-1)}`;
+  const quand = t(` depuis ${debut}`, ` since ${debut}`);
+  const accord = pays === null ? "" : sens === "vente" ? "es" : "s";
+  if (x >= 1.95) return quoi + t(` multiplié${accord} par ${nombre(x, 2)}`, ` up ${nombre(x, 2)}-fold`) + quand;
+  if (x > 1.05) return quoi + t(" en hausse de ", " up ") + pourcent(x - 1) + quand;
+  if (x < 0.95) return quoi + t(" en baisse de ", " down ") + pourcent(1 - x) + quand;
+  return quoi + t(" presque stable", " almost flat") + (t(accord && "s", "")) + quand;
+}
 
 export function Suivre({ monde }: { monde: Monde }) {
   const params = useParams();
@@ -50,7 +64,7 @@ export function Suivre({ monde }: { monde: Monde }) {
       plusGros = Math.max(plusGros, l[0]?.tonnes ?? 0);
       total = Math.max(total, somme(l));
     });
-    return { sens, parts, ventes, achats, u: unite(pays === null ? Math.max(plusGros, 1) : plusGros, total) };
+    return { sens, parAnnee: volumes(pret, pays, sens), parts, ventes, achats, u: unite(pays === null ? Math.max(plusGros, 1) : plusGros, total) };
   }, [pret, pays, rang, adresse, annees]);
 
   const lien = useCallback(
@@ -284,7 +298,15 @@ export function Suivre({ monde }: { monde: Monde }) {
             <img src={`/img/${dernier.id}.webp`} alt="" width="42" height="42" />1 {m.grain} = {tonnes(u)}
           </p>
         )}
-        <Annees image={`/img/${dernier.id}.webp`} annees={annees} rang={rang} choisir={(i) => aller(lien(id, iso, { an: annees[i], sens: (adresse.get("sens") as Sens) ?? undefined }), { replace: true, preventScrollReset: true })} />
+        <Annees
+          image={`/img/${dernier.id}.webp`}
+          annees={annees}
+          rang={rang}
+          volumes={dernier.vue.parAnnee}
+          legende={tendance(dernier.pays, sens, dernier.vue.parAnnee, dernier.rang, annees, monde.complete)}
+          complete={monde.complete}
+          choisir={(i) => aller(lien(id, iso, { an: annees[i], sens: (adresse.get("sens") as Sens) ?? undefined }), { replace: true, preventScrollReset: true })}
+        />
       </aside>
       <Aliments choisi={id} choisir={(x) => aller(lien(x, aliment(x).depart))} />
     </>
