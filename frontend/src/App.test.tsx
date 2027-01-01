@@ -110,3 +110,47 @@ it.each(["/", "/cacao/tr", "/riz/monde", "/et-si/ble/ru", "/assiette/pizza/sn", 
   const texte = [container.textContent!, ...[...container.querySelectorAll("[aria-label]")].map((e) => e.getAttribute("aria-label")!)].join(" ").replaceAll("Côte d’Ivoire", "").replaceAll("FR, français", "").replaceAll("Réunion", "");
   expect(texte).not.toMatch(/[éèêàçœ]|\u00a0[:;%]|\b(le|la|les|des|du|une|pays|et|vers|pour|dans|achats?)\b/i);
 });
+
+it("montre les volumes de chaque année, et leur évolution", async () => {
+  const { container } = ouvrir("/cacao/ci");
+  await titre();
+  expect(container.querySelectorAll(".colline i")).toHaveLength(30);
+  expect(screen.getByText("Ventes du pays multipliées par 2,1 depuis 1995")).toBeInTheDocument();
+  expect(container.querySelector(".annees output")).toHaveTextContent("20231,4 Mt");
+});
+
+it("ne compare pas une année provisoire", async () => {
+  ouvrir("/cacao/ci?an=2024");
+  expect(await screen.findByText("Ventes du pays, de 1995 à 2024")).toBeInTheDocument();
+});
+
+it("change de plat depuis la barre, sans changer de pays", async () => {
+  ouvrir("/assiette/pizza/sn");
+  expect(await titre()).toBe("Une pizza au Sénégal");
+  await userEvent.click(screen.getByRole("button", { name: "Mafé" }));
+  await waitFor(async () => expect(await titre()).toBe("Un mafé au Sénégal"));
+});
+
+it("change d'aliment sur « Et si »", async () => {
+  ouvrir("/et-si/cacao/ci");
+  await titre();
+  await userEvent.click(screen.getByRole("button", { name: "Vanille" }));
+  await waitFor(async () => expect(await titre()).toBe("Et si Madagascar gardait toute sa vanille"));
+});
+
+it("tire une page au hasard, jamais vide", async () => {
+  ouvrir("/cacao/ci");
+  const avant = await titre();
+  await userEvent.click(screen.getByRole("button", { name: "Au hasard" }));
+  await waitFor(async () => expect(await titre()).not.toBe(avant));
+  expect(await titre()).not.toMatch(/rien de déclaré/);
+});
+
+it("copie le lien de la page, avec la langue", async () => {
+  const u = userEvent.setup();
+  ouvrir("/riz/in?an=2010");
+  await titre();
+  await u.click(screen.getByRole("button", { name: "Partager" }));
+  expect(await screen.findByText("Lien copié")).toBeInTheDocument();
+  expect(await navigator.clipboard.readText()).toMatch(/\/riz\/in\?an=2010&lang=fr$/);
+});
