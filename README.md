@@ -26,10 +26,10 @@ Tout vient de [FAOSTAT](https://www.fao.org/faostat/) (FAO, licence [CC BY 4.0](
 Chaque échange y est déclaré deux fois, par le vendeur et par l'acheteur, et les deux versions ne sont d'accord à 10 % près que pour 60 % des quantités. Yoon les réconcilie (`yoon/reconcilier.py`) :
 
 1. **Elles se ressemblent** (moins du double) : moyenne géométrique. 75 % des quantités.
-2. **Elles se contredisent** : on croit le pays qui est d'habitude d'accord avec ses partenaires. 8 % des quantités.
+2. **Elles se contredisent** : on croit le pays qui est d'habitude d'accord avec ses partenaires, sauf si son chiffre dépasse ce que le vendeur a récolté et acheté. 8 % des quantités.
 3. **Une seule existe** : on la garde, sauf si c'est un pic isolé et impossible, quand le vendeur n'a ni récolté ni acheté autant. 17 % des quantités.
 
-Deux exemples de ce que cela corrige. En 2016, le Mozambique déclare 49 millions de tonnes de sucre vendues à la France, presque tout le commerce mondial. Et l'Iran déclare acheter aux Émirats du maïs que le Brésil dit lui avoir vendu.
+Trois exemples de ce que cela corrige. En 2017, les États-Unis déclarent acheter à Madagascar 18 900 tonnes de vanille, six fois sa récolte ; Madagascar en déclare 1 110. En 2016, le Mozambique déclare 49 millions de tonnes de sucre vendues à la France, presque tout le commerce mondial. Et l'Iran déclare acheter aux Émirats du maïs que le Brésil dit lui avoir vendu.
 
 L'idée de juger chaque pays sur ses désaccords vient de la base [BACI](https://www.cepii.fr/CEPII/fr/bdd_modele/bdd_modele_item.asp?id=37) du CEPII, en bien plus simple ici.
 

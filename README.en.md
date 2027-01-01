@@ -28,10 +28,10 @@ Everything comes from [FAOSTAT](https://www.fao.org/faostat/) (FAO, [CC BY 4.0](
 Every trade is reported twice, by the seller and by the buyer, and the two versions agree to within 10% for only 60% of the volume. Yoon reconciles them (`yoon/reconcilier.py`):
 
 1. **They are close** (less than double): geometric mean. 75% of the volume.
-2. **They contradict each other**: trust the country that usually agrees with its partners. 8% of the volume.
+2. **They contradict each other**: trust the country that usually agrees with its partners, unless its figure exceeds what the seller harvested and bought. 8% of the volume.
 3. **Only one exists**: keep it, unless it is an isolated and impossible spike, when the seller neither harvested nor bought that much. 17% of the volume.
 
-Two examples of what this fixes. In 2016, Mozambique reports selling 49 million tonnes of sugar to France, almost all of world trade. And Iran reports buying from the Emirates corn that Brazil says it sold to Iran.
+Three examples of what this fixes. In 2017, the United States reports buying 18,900 tonnes of vanilla from Madagascar, six times its harvest; Madagascar reports 1,110. In 2016, Mozambique reports selling 49 million tonnes of sugar to France, almost all of world trade. And Iran reports buying from the Emirates corn that Brazil says it sold to Iran.
 
 The idea of judging each country by its disagreements comes from CEPII's [BACI](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37) database; this version is much simpler.
 

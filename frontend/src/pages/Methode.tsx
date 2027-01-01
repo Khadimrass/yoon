@@ -50,8 +50,8 @@ export function Methode({ monde }: { monde: Monde }) {
           <li>{t("S’ils se ressemblent, Yoon prend le milieu.", "If they are close, Yoon takes the middle.")}</li>
           <li>
             {t(
-              `S’ils se contredisent du simple au double, ce qui touche ${pourcent(conflits)} des quantités, Yoon croit le pays qui est d’habitude d’accord avec ses partenaires.`,
-              `If one is more than twice the other, which affects ${pourcent(conflits)} of the volume, Yoon trusts the country that usually agrees with its partners.`,
+              `S’ils se contredisent du simple au double, ce qui touche ${pourcent(conflits)} des quantités, Yoon croit le pays qui est d’habitude d’accord avec ses partenaires. Sauf si son chiffre dépasse ce que le vendeur a récolté et acheté : Yoon prend alors l’autre.`,
+              `If one is more than twice the other, which affects ${pourcent(conflits)} of the volume, Yoon trusts the country that usually agrees with its partners. Unless its figure exceeds what the seller harvested and bought: Yoon then takes the other one.`,
             )}
           </li>
           <li>{t("Si un seul pays a déclaré, Yoon garde son chiffre, sauf s’il est impossible.", "If only one country reported, Yoon keeps its figure unless it is impossible.")}</li>

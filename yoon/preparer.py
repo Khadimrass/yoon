@@ -75,8 +75,8 @@ def flux(base: duckdb.DuckDBPyConnection, aliment: str, annees: list[int], numer
         """
         WITH gardes AS (
             SELECT *, sum(tonnes) OVER (PARTITION BY annee) AS monde,
-                   row_number() OVER (PARTITION BY annee, acheteur ORDER BY tonnes DESC) AS rang_acheteur,
-                   row_number() OVER (PARTITION BY annee, vendeur ORDER BY tonnes DESC) AS rang_vendeur
+                   row_number() OVER (PARTITION BY annee, acheteur ORDER BY tonnes DESC, vendeur) AS rang_acheteur,
+                   row_number() OVER (PARTITION BY annee, vendeur ORDER BY tonnes DESC, acheteur) AS rang_vendeur
             FROM echanges WHERE aliment = ? AND NOT ecarte
         ),
         -- Un couple reste s'il a compté une fois : les poussières rendraient le fichier dix fois plus lourd
@@ -115,17 +115,21 @@ def assiette(base: duckdb.DuckDBPyConnection, annee: int, numero: dict[str, int]
         for p, v, t, total in base.execute(
             """
             SELECT acheteur, vendeur, tonnes, sum(tonnes) OVER (PARTITION BY acheteur) FROM echanges
-            WHERE aliment = ? AND annee = ? AND NOT ecarte QUALIFY row_number() OVER (PARTITION BY acheteur ORDER BY tonnes DESC) <= 5
-            ORDER BY acheteur, tonnes DESC
+            WHERE aliment = ? AND annee = ? AND NOT ecarte
+            QUALIFY row_number() OVER (PARTITION BY acheteur ORDER BY tonnes DESC, vendeur) <= 5
+            ORDER BY acheteur, tonnes DESC, vendeur
             """,
             [ing, annee],
         ).fetchall():
             achats.setdefault(str(numero[p]), {"achete": arrondi(total), "de": []})["de"].append([numero[v], arrondi(t)])
         for p, t in base.execute(
-            "SELECT vendeur, sum(tonnes) FROM echanges WHERE aliment = ? AND annee = ? AND NOT ecarte GROUP BY vendeur", [ing, annee]
+            "SELECT vendeur, sum(tonnes) FROM echanges WHERE aliment = ? AND annee = ? AND NOT ecarte GROUP BY vendeur ORDER BY vendeur",
+            [ing, annee],
         ).fetchall():
             achats.setdefault(str(numero[p]), {"achete": 0, "de": []})["vend"] = arrondi(t)
-        for p, t in base.execute("SELECT pays, tonnes FROM recoltes WHERE aliment = ? AND annee = ?", [ing, annee]).fetchall():
+        for p, t in base.execute(
+            "SELECT pays, tonnes FROM recoltes WHERE aliment = ? AND annee = ? ORDER BY pays", [ing, annee]
+        ).fetchall():
             achats.setdefault(str(numero[p]), {"achete": 0, "de": []})["recolte"] = arrondi(t)
         sortie[ing] = {"recolte_connue": TOUS[ing][1] is not None, "pays": achats}
     return sortie

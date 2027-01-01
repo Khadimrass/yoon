@@ -18,7 +18,7 @@ On ne sait pas d'où vient ce qu'on mange. Yoon prend les échanges déclarés �
 ## Huit questions probables
 
 **Comment décides-tu qui dit vrai ?**
-Je mesure, pour chaque pays, l'écart habituel entre ses déclarations et celles de ses partenaires. En cas de conflit, je crois celui dont l'écart habituel est le plus petit. Dix désaccords moyens sont ajoutés à chacun, pour ne pas juger un pays sur deux échanges.
+Je mesure, pour chaque pays, l'écart habituel entre ses déclarations et celles de ses partenaires. En cas de conflit, je crois celui dont l'écart habituel est le plus petit. Dix désaccords moyens sont ajoutés à chacun, pour ne pas juger un pays sur deux échanges. Une exception : si son chiffre dépasse ce que le vendeur a récolté et acheté, je prends l'autre. En 2017, les États-Unis disaient avoir acheté six fois la récolte de vanille de Madagascar.
 
 **Un exemple d'erreur corrigée ?**
 En 2016, le Mozambique déclare 49 millions de tonnes de sucre vendues à la France, presque tout le commerce mondial. La France n'a rien déclaré. Le chiffre est trente fois au-dessus de l'habitude de ce couple, et dépasse un tiers du commerce mondial : il est écarté.
