@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { Aliments } from "../composants/Barre";
 import { Choix } from "../composants/Choix";
 import { Erreur } from "../composants/Erreur";
 import { Grains } from "../composants/Grains";
@@ -179,6 +180,7 @@ export function EtSi({ monde }: { monde: Monde }) {
           </button>
         </div>
       </aside>
+      <Aliments choisi={id} choisir={(x) => aller(`/et-si/${x}/${aliment(x).depart}`)} />
     </>
   );
 }

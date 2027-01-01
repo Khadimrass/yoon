@@ -1,6 +1,7 @@
 import { geoDistance } from "d3-geo";
 import { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { Plats } from "../composants/Barre";
 import { Choix } from "../composants/Choix";
 import { Erreur } from "../composants/Erreur";
 import type { Couche } from "../globe/globe";
@@ -87,63 +88,66 @@ export function Assiette({ monde }: { monde: Monde }) {
   const origine = (o: { pays: number | null; part: number }) => (o.pays === null ? t("d’ici", "local") : t(de(liste[o.pays].iso) + nomPays(liste[o.pays].iso), `from ${de(liste[o.pays].iso)}${nomPays(liste[o.pays].iso)}`));
 
   return (
-    <main id="contenu" className="colonne">
-      <h1>
-        {article}
-        <Choix mot={nom} titre={t("Quel plat ?", "Which dish?")} chercher={false} options={(Object.keys(PLATS) as IdPlat[]).map((x) => ({ id: x, nom: motsPlat(x)[1] }))} choisir={(x) => aller(`/assiette/${x}/${params.pays ?? PLATS[x as IdPlat].pays}`)} />{" "}
-        <span className="lie">
-          {t("", "in ")}
-          {a(iso)}
-          <Choix mot={nomPays(iso)} titre={t("Mangé où ?", "Eaten where?")} options={liste.map((p) => ({ id: p.iso.toLowerCase(), nom: nomPays(p.iso) })).sort((x, y) => x.nom.localeCompare(y.nom, l))} choisir={(x) => aller(`/assiette/${plat}/${x}`)} />
-        </span>
-      </h1>
-      <p className="phrase">
-        {ici === 0
-          ? t("Aucun de ses ingrédients suivis ici ne vient d’abord du pays.", "None of the ingredients tracked here comes mainly from the country itself.")
-          : ici === lignes.length
-            ? t("Tous ses ingrédients suivis ici viennent d’abord du pays.", "All the ingredients tracked here come mainly from the country itself.")
-            : t(`${ici} de ses ${lignes.length} ingrédients ${ici > 1 ? "viennent" : "vient"} d’abord du pays.`, `${ici} of its ${lignes.length} ingredients ${ici > 1 ? "come" : "comes"} mainly from the country itself.`)}
-        {route > 500 && t(` Les autres ont fait environ ${nombre(route, 2)} km, à vol d’oiseau et mis bout à bout.`, ` The others travelled about ${nombre(route, 2)} km end to end, as the crow flies.`)}
-      </p>
-      <ul className="ingredients">
-        {lignes.map((x) => {
-          const { nom: n, forme } = ingredient(x.id);
-          const [premier, ...suite] = x.de;
-          return (
-            <li key={x.id}>
-              <img src={`/img/${forme}.webp`} alt="" width="82" height="82" />
-              <div>
-                <h2>
-                  {n}
-                  {!x.connue && premier && <small> {t("(achats du pays)", "(purchases only)")}</small>}
-                </h2>
-                {premier ? (
-                  <>
-                    <p className="fort">
-                      {pourcent(premier.part)} {origine(premier)}
-                    </p>
-                    <p>
-                      {suite
-                        .filter((o) => o.part >= 0.01)
-                        .slice(0, 2)
-                        .map((o) => `${pourcent(o.part)} ${origine(o)}`)
-                        .join(t(" et ", " and ")) || t("et presque rien d’ailleurs", "and hardly any from elsewhere")}
-                    </p>
-                  </>
-                ) : (
-                  <p>{t("Rien de déclaré", "Nothing reported")}</p>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="note">
-        {t(
-          `Chiffres de ${donnee.annee} : la récolte gardée dans le pays, plus ses achats. Le poisson et les épices ne sont pas suivis.`,
-          `Figures for ${donnee.annee}: the harvest kept in the country, plus its purchases. Fish and spices are not tracked.`,
-        )}
-      </p>
-    </main>
+    <>
+      <main id="contenu" className="colonne">
+        <h1>
+          {article}
+          <Choix mot={nom} titre={t("Quel plat ?", "Which dish?")} chercher={false} options={(Object.keys(PLATS) as IdPlat[]).map((x) => ({ id: x, nom: motsPlat(x)[1] }))} choisir={(x) => aller(`/assiette/${x}/${params.pays ?? PLATS[x as IdPlat].pays}`)} />{" "}
+          <span className="lie">
+            {t("", "in ")}
+            {a(iso)}
+            <Choix mot={nomPays(iso)} titre={t("Mangé où ?", "Eaten where?")} options={liste.map((p) => ({ id: p.iso.toLowerCase(), nom: nomPays(p.iso) })).sort((x, y) => x.nom.localeCompare(y.nom, l))} choisir={(x) => aller(`/assiette/${plat}/${x}`)} />
+          </span>
+        </h1>
+        <p className="phrase">
+          {ici === 0
+            ? t("Aucun de ses ingrédients suivis ici ne vient d’abord du pays.", "None of the ingredients tracked here comes mainly from the country itself.")
+            : ici === lignes.length
+              ? t("Tous ses ingrédients suivis ici viennent d’abord du pays.", "All the ingredients tracked here come mainly from the country itself.")
+              : t(`${ici} de ses ${lignes.length} ingrédients ${ici > 1 ? "viennent" : "vient"} d’abord du pays.`, `${ici} of its ${lignes.length} ingredients ${ici > 1 ? "come" : "comes"} mainly from the country itself.`)}
+          {route > 500 && t(` Les autres ont fait environ ${nombre(route, 2)} km, à vol d’oiseau et mis bout à bout.`, ` The others travelled about ${nombre(route, 2)} km end to end, as the crow flies.`)}
+        </p>
+        <ul className="ingredients">
+          {lignes.map((x) => {
+            const { nom: n, forme } = ingredient(x.id);
+            const [premier, ...suite] = x.de;
+            return (
+              <li key={x.id}>
+                <img src={`/img/${forme}.webp`} alt="" width="82" height="82" />
+                <div>
+                  <h2>
+                    {n}
+                    {!x.connue && premier && <small> {t("(achats du pays)", "(purchases only)")}</small>}
+                  </h2>
+                  {premier ? (
+                    <>
+                      <p className="fort">
+                        {pourcent(premier.part)} {origine(premier)}
+                      </p>
+                      <p>
+                        {suite
+                          .filter((o) => o.part >= 0.01)
+                          .slice(0, 2)
+                          .map((o) => `${pourcent(o.part)} ${origine(o)}`)
+                          .join(t(" et ", " and ")) || t("et presque rien d’ailleurs", "and hardly any from elsewhere")}
+                      </p>
+                    </>
+                  ) : (
+                    <p>{t("Rien de déclaré", "Nothing reported")}</p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="note">
+          {t(
+            `Chiffres de ${donnee.annee} : la récolte gardée dans le pays, plus ses achats. Le poisson et les épices ne sont pas suivis.`,
+            `Figures for ${donnee.annee}: the harvest kept in the country, plus its purchases. Fish and spices are not tracked.`,
+          )}
+        </p>
+      </main>
+      <Plats choisi={plat} choisir={(x) => aller(`/assiette/${x}/${params.pays ?? PLATS[x].pays}`)} />
+    </>
   );
 }

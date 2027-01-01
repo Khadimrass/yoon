@@ -176,19 +176,19 @@ export function ingredient(id: IdIngredient): { nom: string; forme: Forme; taill
   return { nom: t(x.fr, x.en), forme: x.forme, taille: 1.05 };
 }
 
-/** Les plats, avec un pays où on les mange et des couleurs qui leur ressemblent. */
+/** Les plats, avec un pays où on les mange, trois ingrédients qui les résument et des couleurs qui leur ressemblent. */
 export const PLATS = {
-  thieboudienne: { fr: ["Un ", "thiéboudienne"], en: ["A ", "thieboudienne"], pays: "sn", theme: theme("B9E4F4 25465E 8DD0EE B1DE89 90C468 F0FACF F0523F") },
-  yassa: { fr: ["Un ", "yassa au poulet"], en: ["A ", "chicken yassa"], pays: "sn", theme: ALIMENTS.oignon.theme },
-  mafe: { fr: ["Un ", "mafé"], en: ["A ", "mafe"], pays: "ml", theme: ALIMENTS.arachide.theme },
-  jollof: { fr: ["Un ", "riz jollof"], en: ["A ", "jollof rice"], pays: "ng", theme: ALIMENTS.huile.theme },
-  couscous: { fr: ["Un ", "couscous"], en: ["A ", "couscous"], pays: "ma", theme: ALIMENTS.ble.theme },
-  lentilles: { fr: ["Une ", "soupe de lentilles"], en: ["A ", "lentil soup"], pays: "tr", theme: ALIMENTS.orange.theme },
-  menemen: { fr: ["Un ", "menemen"], en: ["A ", "menemen"], pays: "tr", theme: ALIMENTS.banane.theme },
-  pizza: { fr: ["Une ", "pizza"], en: ["A ", "pizza"], pays: "it", theme: ALIMENTS.tomate.theme },
-  dejeuner: { fr: ["Un ", "petit déjeuner"], en: ["A ", "breakfast"], pays: "fr", theme: ALIMENTS.cafe.theme },
-  chocolat: { fr: ["Une ", "tablette de chocolat"], en: ["A ", "chocolate bar"], pays: "be", theme: ALIMENTS.cacao.theme },
-} satisfies Record<string, { fr: [string, string]; en: [string, string]; pays: string; theme: Theme }>;
+  thieboudienne: { fr: ["Un ", "thiéboudienne"], en: ["A ", "thieboudienne"], pays: "sn", montre: ["riz", "carotte", "chou"], theme: theme("B9E4F4 25465E 8DD0EE B1DE89 90C468 F0FACF F0523F") },
+  yassa: { fr: ["Un ", "yassa au poulet"], en: ["A ", "chicken yassa"], pays: "sn", montre: ["poulet", "oignon", "citron"], theme: ALIMENTS.oignon.theme },
+  mafe: { fr: ["Un ", "mafé"], en: ["A ", "mafe"], pays: "ml", montre: ["arachide", "boeuf", "riz"], theme: ALIMENTS.arachide.theme },
+  jollof: { fr: ["Un ", "riz jollof"], en: ["A ", "jollof rice"], pays: "ng", montre: ["riz", "tomate", "piment"], theme: ALIMENTS.huile.theme },
+  couscous: { fr: ["Un ", "couscous"], en: ["A ", "couscous"], pays: "ma", montre: ["ble", "carotte", "poischiche"], theme: ALIMENTS.ble.theme },
+  lentilles: { fr: ["Une ", "soupe de lentilles"], en: ["A ", "lentil soup"], pays: "tr", montre: ["lentille", "oignon", "beurre"], theme: ALIMENTS.orange.theme },
+  menemen: { fr: ["Un ", "menemen"], en: ["A ", "menemen"], pays: "tr", montre: ["oeuf", "tomate", "piment"], theme: ALIMENTS.banane.theme },
+  pizza: { fr: ["Une ", "pizza"], en: ["A ", "pizza"], pays: "it", montre: ["ble", "fromage", "olive"], theme: ALIMENTS.tomate.theme },
+  dejeuner: { fr: ["Un ", "petit déjeuner"], en: ["A ", "breakfast"], pays: "fr", montre: ["cafe", "beurre", "orange"], theme: ALIMENTS.cafe.theme },
+  chocolat: { fr: ["Une ", "tablette de chocolat"], en: ["A ", "chocolate bar"], pays: "be", montre: ["cacao", "sucre", "vanille"], theme: ALIMENTS.cacao.theme },
+} satisfies Record<string, { fr: [string, string]; en: [string, string]; pays: string; montre: IdIngredient[]; theme: Theme }>;
 export type IdPlat = keyof typeof PLATS;
 export const estPlat = (id: string | undefined): id is IdPlat => id !== undefined && Object.hasOwn(PLATS, id);
 export const motsPlat = (id: IdPlat) => t(PLATS[id].fr, PLATS[id].en);
