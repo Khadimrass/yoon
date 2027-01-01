@@ -5,6 +5,7 @@ import type { Monde as Donnees } from "../lib/donnees";
 import { changerLangue, langue, t } from "../lib/langue";
 import { ContexteScene, type Scene, SCENE_VIDE } from "../lib/scene";
 import { Monde } from "./Monde";
+import { Outils } from "./Outils";
 
 function Langues() {
   return (
@@ -63,6 +64,7 @@ export function Cadre({ monde, children }: { monde: Donnees; children: ReactNode
           </NavLink>
           <NavLink to="/methode">{t("Méthode", "Method")}</NavLink>
         </nav>
+        <Outils monde={monde} />
         <Langues />
       </header>
       <div className={scene ? "corps" : "corps texte"}>
