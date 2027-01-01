@@ -10,7 +10,7 @@ function Langues() {
   return (
     <div className="langues" role="group" aria-label={t("Langue", "Language")}>
       {(["fr", "en"] as const).map((l) => (
-        <button key={l} type="button" lang={l} aria-label={l === "fr" ? "Français" : "English"} aria-pressed={langue() === l} onClick={() => changerLangue(l)}>
+        <button key={l} type="button" lang={l} aria-label={l === "fr" ? "FR, français" : "EN, English"} aria-pressed={langue() === l} onClick={() => changerLangue(l)}>
           {l.toUpperCase()}
         </button>
       ))}

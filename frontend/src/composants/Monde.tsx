@@ -140,7 +140,7 @@ export function Monde({ scene, pays }: { scene: Scene; pays: Pays[] }) {
   };
 
   return (
-    <div className="monde" data-etat={etat}>
+    <section className="monde" aria-label={t("Le globe", "The globe")} data-etat={etat}>
       <canvas
         ref={canvas}
         role="img"
@@ -161,6 +161,6 @@ export function Monde({ scene, pays }: { scene: Scene; pays: Pays[] }) {
         </p>
       )}
       {etat === "impossible" && <p className="sans-globe">{t("Ton navigateur n’affiche pas la 3D. Les chiffres, eux, sont là.", "Your browser cannot display 3D. The figures are still here.")}</p>}
-    </div>
+    </section>
   );
 }

@@ -107,6 +107,6 @@ it.each(["/", "/cacao/tr", "/riz/monde", "/et-si/ble/ru", "/assiette/pizza/sn", 
   changerLangue("en");
   const { container } = ouvrir(page);
   await titre();
-  const texte = [container.textContent!, ...[...container.querySelectorAll("[aria-label]")].map((e) => e.getAttribute("aria-label")!)].join(" ").replaceAll("Côte d’Ivoire", "").replaceAll("Français", "").replaceAll("Réunion", "");
+  const texte = [container.textContent!, ...[...container.querySelectorAll("[aria-label]")].map((e) => e.getAttribute("aria-label")!)].join(" ").replaceAll("Côte d’Ivoire", "").replaceAll("FR, français", "").replaceAll("Réunion", "");
   expect(texte).not.toMatch(/[éèêàçœ]|\u00a0[:;%]|\b(le|la|les|des|du|une|pays|et|vers|pour|dans|achats?)\b/i);
 });
